@@ -8,7 +8,7 @@
 - [기호 읽는 법](part1/ch01_notation.md)
 - [수와 컴퓨터의 수](part1/ch02_numbers.md)
 - [함수](part1/ch03_functions.md)
-- [지수와 로그]()
+- [지수와 로그](part1/ch04_exponents_and_logarithms.md)
 - [각도와 삼각함수]()
 - [딥러닝의 단골 함수]()
 

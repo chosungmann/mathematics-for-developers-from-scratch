@@ -373,3 +373,34 @@
   font-size: 0.9em;
   color: #6b7280;
 }
+
+/* 4장: 곱하기와 로그 더하기를 비교하는 그림 */
+
+.underflow-figure {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.2em 1.2em;
+  align-items: baseline;
+}
+
+.underflow-label {
+  font-weight: bold;
+}
+
+.underflow-value {
+  font-family: var(--mono-font);
+  font-size: 1.3em;
+  font-weight: bold;
+  color: #2563eb;
+}
+
+.underflow-value.underflow-lost {
+  color: #dc2626;
+}
+
+.underflow-note {
+  grid-column: 1 / -1;
+  margin-bottom: 0.8em;
+  font-size: 0.9em;
+  color: #6b7280;
+}

@@ -4,7 +4,7 @@
 
 ## 다음에 할 일
 
-**4장 "지수와 로그"를 씁니다**(제안서 6절).
+**5장 "각도와 삼각함수"를 씁니다**(제안서 6절).
 
 저자는 묻지 말고 처음부터 끝까지 계획대로 진행하라고 했습니다(2026-11-28).
 장을 끝낼 때마다 커밋하고 푸시한 뒤 다음 장으로 넘어갑니다.
@@ -17,6 +17,7 @@
 | 1. 기호 읽는 법 | 2026-11-28 | `subscripts`, `sum_as_loop`, `product_as_loop`, `mean_squared_error`, `neuron` | `ch01_sigma` | 평균 제곱 오차를 읽고 코드로 옮김. NumPy 없이 리스트만 씀 |
 | 2. 수와 컴퓨터의 수 | 2026-11-28 | `surprise`, `precision`, `bits`, `special`, `compare`, `epsilon` | `ch02_float16` | NumPy가 처음 나옴(여러 크기의 부동소수점을 쓰려고). 경고를 내는 NumPy 연산은 피하고 파이썬의 `float`로 `inf`와 `nan`을 보임 |
 | 3. 함수 | 2026-11-28 | `function_call`, `slope`, `parabola`, `compose`, `plot_composition` | `ch03_line`, `ch03_parabola`, `ch03_compose` | 직선끼리의 합성은 직선이라는 것으로 활성화 함수의 필요를 보임. 매개변수 θ와 손실 함수 L(θ) 표기를 소개 |
+| 4. 지수와 로그 | 2026-11-28 | `powers`, `growth`, `euler`, `logarithm`, `log_rules`, `underflow`, `log_sum_exp` | `ch04_exp_log`, `ch04_underflow` | 언더플로와 log-sum-exp까지 다룸. `math.exp`는 넘치면 오류를 내므로 `try`로 잡아 보임 |
 
 ## 저자가 확인할 것
 
