@@ -4,11 +4,10 @@
 
 ## 다음에 할 일
 
-**21장 "벡터와 행렬의 미분"을 씁니다**(제안서 6절).
+**22장 "역전파 완전 해부"를 씁니다**(제안서 6절). 3부의 마지막 장입니다.
 
-21장은 22장(역전파)의 준비입니다. 층 z = Wx + b에서 손실의 그래디언트가 W, b, x로 어떻게
-전해지는지(dL/dW는 바깥곱, dL/dx는 W의 전치를 곱한 것)를 모양 규칙으로 납득시키고 수치
-미분으로 확인합니다. 야코비안은 감각만 다룹니다.
+22장은 계산 그래프, 손으로 하는 역전파, 자동 미분 직접 만들기입니다. 16장(길을 따라 곱한다),
+18장(갈래는 더한다), 21장(층의 세 식과 `Linear.backward`)을 조립합니다.
 
 저자는 묻지 말고 처음부터 끝까지 계획대로 진행하라고 했습니다(2026-11-28).
 장을 끝낼 때마다 커밋하고 푸시한 뒤 다음 장으로 넘어갑니다.
@@ -38,6 +37,7 @@
 | 18. 편미분과 그래디언트 | 2026-11-28 | `partial_derivatives`, `mixed_terms`, `gradient`, `step_downhill`, `two_paths`, `line_fit_gradient` | `ch18_slice`, `ch18_gradient` | 그래디언트가 가장 가파른 방향인 까닭을 8장의 내적으로 설명. 여러 길의 기울기는 더한다는 규칙을 소개(22장의 준비). 직선 맞추기의 손실 지형과 그래디언트 |
 | 19. 손실 함수와 경사 하강법 | 2026-11-28 | `training_loop`, `plot_loss_curve`, `learning_rates`, `divergence`, `local_minimum`, `saddle` | `ch19_learning_rate`, `ch19_descent` | 직선 맞추기를 끝까지 학습. 포물선에서 걸음마다 (1 − 2η)배가 된다는 것으로 학습률을 분석. 발산이 inf를 거쳐 nan이 되는 것을 실행 칸으로 보임. PyTorch 학습 코드와의 대응(실행 칸 아님) |
 | 20. SGD, 모멘텀, Adam | 2026-11-28 | `minibatch_gradient`, `noise_shrinks`, `sgd_loop`, `momentum_by_hand`, `optimizers`, `adam_first_step` | `ch20_minibatch`, `ch20_race` | 세 방법의 비교는 각 방법에 가장 잘 맞는 학습률을 미리 찾아서 정직하게 제시(경사 하강법 112걸음, 모멘텀 61, Adam 66). Adam의 장점을 "가장 빠름"이 아니라 "학습률에 덜 민감함"으로 설명. 모멘텀은 PyTorch와 같은 식(v ← βv + g) |
+| 21. 벡터와 행렬의 미분 | 2026-11-28 | `jacobian_of_linear`, `jacobian_kinds`, `layer_gradients`, `check_gradients`, `batch_gradients`, `linear_backward` | `ch21_jacobian`, `ch21_shapes` | 층의 그래디언트 세 식을 "모양을 맞추면 식이 정해진다"로 이끌고, 원소별로 따져 확인한 뒤 수치 미분으로 검사. 12장의 `Linear`에 `backward`를 더함(28장이 이것을 씀) |
 
 ## 저자가 확인할 것
 

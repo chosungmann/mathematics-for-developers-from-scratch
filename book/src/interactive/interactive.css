@@ -692,3 +692,75 @@
   font-family: inherit;
   color: #dc2626;
 }
+
+/* 21장: 야코비안 그림과 역방향 모양 계산기 */
+
+.jacobian-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 0.7em;
+}
+
+.jacobian-label {
+  flex: 0 0 11.5em;
+  font-size: 0.85em;
+  font-weight: bold;
+}
+
+.jacobian-table {
+  display: grid;
+  gap: 6px;
+}
+
+.interactive-figure .jacobian-cell {
+  min-width: 4.2em;
+  padding: 0.3em 0.4em;
+  border: 1.5px solid #6b7280;
+  border-radius: 5px;
+  text-align: center;
+  font-family: var(--mono-font);
+  font-size: 0.9em;
+  color: #1f2933;
+  background: #f3f4f6;
+}
+
+.interactive-figure button.jacobian-cell {
+  cursor: pointer;
+}
+
+.interactive-figure .jacobian-cell.jacobian-chosen {
+  border-color: #d97706;
+  font-weight: bold;
+  background: #fef3c7;
+}
+
+.interactive-figure .jacobian-cell.jacobian-output {
+  border-color: #2563eb;
+  background: #ffffff;
+}
+
+.interactive-figure .jacobian-cell.jacobian-moved {
+  font-weight: bold;
+  background: #dbeafe;
+}
+
+.jacobian-note {
+  font-size: 0.9em;
+  color: #6b7280;
+}
+
+.shapes-equation {
+  margin-bottom: 1em;
+}
+
+.shapes-equation .shapes-row {
+  min-height: 0;
+}
+
+.shapes-title {
+  margin-bottom: 0.3em;
+  text-align: center;
+  font-weight: bold;
+}

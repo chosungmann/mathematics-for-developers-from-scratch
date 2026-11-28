@@ -1,0 +1,6 @@
+jacobian_of_linear.py
+jacobian_kinds.py
+layer_gradients.py
+check_gradients.py
+batch_gradients.py
+linear_backward.py
