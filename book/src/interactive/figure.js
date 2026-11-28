@@ -565,3 +565,30 @@ export function htmlElement(name, className = "", text = "") {
   element.textContent = text;
   return element;
 }
+
+// 여러 선택지 가운데 하나를 고르는 목록.
+export function createSelect(container, { label, options, value, onChange }) {
+  const wrapper = document.createElement("label");
+  wrapper.className = "interactive-figure-select";
+  const name = document.createElement("span");
+  name.textContent = label;
+  const select = document.createElement("select");
+  options.forEach((option, index) => {
+    const element = document.createElement("option");
+    element.value = String(index);
+    element.textContent = option;
+    select.append(element);
+  });
+  select.value = String(value);
+  select.addEventListener("change", () => onChange(Number(select.value)));
+  wrapper.append(name, select);
+  controls(container).append(wrapper);
+  return {
+    get value() {
+      return Number(select.value);
+    },
+    set(newValue) {
+      select.value = String(newValue);
+    },
+  };
+}

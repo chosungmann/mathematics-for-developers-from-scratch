@@ -18,7 +18,7 @@
 - [내적](part2/ch08_dot_product.md)
 - [행렬](part2/ch09_matrices.md)
 - [행렬은 공간을 변형하는 함수다](part2/ch10_linear_transformations.md)
-- [행렬곱, 전치, 단위행렬]()
+- [행렬곱, 전치, 단위행렬](part2/ch11_matrix_multiplication.md)
 - [신경망의 한 층]()
 - [텐서와 브로드캐스팅]()
 

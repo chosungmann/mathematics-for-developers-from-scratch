@@ -8,62 +8,12 @@ from common import *  # noqa: F403
 
 OUTPUT = IMAGES / "ch10"  # noqa: F405
 
-# 변형을 알아보기 쉽게 좌우와 위아래가 다른 글자 F 모양을 쓴다.
-LETTER = [(0, 0), (0.6, 0), (0.6, 1), (1.4, 1), (1.4, 1.6), (0.6, 1.6), (0.6, 2.2), (1.8, 2.2), (1.8, 2.8), (0, 2.8)]
-
-
-def apply(matrix, point):
-    (a, b), (c, d) = matrix
-    x, y = point
-    return (a * x + b * y, c * x + d * y)
-
-
-def panel(left, top, size, matrix, extent=4, letter=True, basis=True, arrow_width=3):
-    """matrix로 변형한 격자, 글자, 기준 화살표를 그린다. 그림 밖으로 나가는 부분은 잘라 낸다."""
-    plane = Plane(left, top, size, size, (-extent, extent), (-extent, extent))
-    identifier = f"panel-{int(left)}-{int(top)}"
-    parts = [
-        rectangle(left, top, size, size, "#ffffff", GRID, 4),
-        f"<clipPath id='{identifier}'><rect x='{left}' y='{top}' width='{size}' height='{size}'/></clipPath>",
-        f"<g clip-path='url(#{identifier})'>",
-    ]
-    reach = extent * 3
-    for index in range(-reach, reach + 1):
-        color = MUTED if index == 0 else "#bfdbfe"
-        width = 1.5 if index == 0 else 1
-        x1, y1 = plane.point(*apply(matrix, (index, -reach)))
-        x2, y2 = plane.point(*apply(matrix, (index, reach)))
-        parts.append(line(round(x1, 2), round(y1, 2), round(x2, 2), round(y2, 2), color, width))
-        x1, y1 = plane.point(*apply(matrix, (-reach, index)))
-        x2, y2 = plane.point(*apply(matrix, (reach, index)))
-        parts.append(line(round(x1, 2), round(y1, 2), round(x2, 2), round(y2, 2), color, width))
-    if letter:
-        points = " ".join("{:.2f},{:.2f}".format(*plane.point(*apply(matrix, corner))) for corner in LETTER)
-        parts.append(f"<polygon points='{points}' fill='{ORANGE_BACKGROUND}' stroke='{ORANGE}' stroke-width='1.5' fill-opacity='0.85'/>")
-    if basis:
-        origin_x, origin_y = plane.point(0, 0)
-        for vector, color in (((1, 0), GREEN), ((0, 1), RED)):
-            end_x, end_y = plane.point(*apply(matrix, vector))
-            if (round(end_x, 2), round(end_y, 2)) != (round(origin_x, 2), round(origin_y, 2)):
-                parts.append(line(origin_x, origin_y, round(end_x, 2), round(end_y, 2), color, arrow_width, arrow=True))
-    parts.append("</g>")
-    return parts
-
-
-def matrix_label(x, y, matrix, size=13):
-    (a, b), (c, d) = matrix
-    return [
-        text(x, y, f"[ {format_number(a)}  {format_number(b)} ]", INK, size, monospace=True),
-        text(x, y + size + 4, f"[ {format_number(c)}  {format_number(d)} ]", INK, size, monospace=True),
-    ]
-
-
 def figure_columns():
     """행렬의 열은 기준 화살표 둘이 옮겨 가는 곳이다."""
     matrix = ((2, -1), (1, 1))
     body = [text(175, 28, "변형 전", MUTED, 13), text(545, 28, "행렬을 곱한 뒤", MUTED, 13)]
-    body += panel(40, 44, 270, ((1, 0), (0, 1)))
-    body += panel(410, 44, 270, matrix)
+    body += transformed_panel(40, 44, 270, ((1, 0), (0, 1)))
+    body += transformed_panel(410, 44, 270, matrix)
     body.append(line(322, 180, 398, 180, MUTED, 1.5, arrow=True))
     body += matrix_label(360, 150, matrix)
     body.append(text(175, 340, "초록 (1, 0), 빨강 (0, 1)", MUTED, 12))
@@ -84,7 +34,7 @@ def figure_gallery():
     for index, (name, matrix) in enumerate(entries):
         left = 16 + index * 146
         body.append(text(left + 65, 24, name, INK, 13, weight="bold"))
-        body += panel(left, 36, 130, matrix, arrow_width=1.8)
+        body += transformed_panel(left, 36, 130, matrix, arrow_width=1.8)
         body += matrix_label(left + 65, 186, matrix, 12)
     save(OUTPUT / "gallery.svg", 746, 216, body)
 
@@ -94,9 +44,9 @@ def figure_layer_steps():
     inputs = [((0, 0), 0), ((0, 1), 1), ((1, 0), 1), ((1, 1), 0)]
     weights = ((1, 1), (1, 1))
     bias = (0, -1)
-    stages = [("입력", lambda p: p), ("W를 곱한다", lambda p: apply(weights, p))]
-    stages.append(("b를 더한다", lambda p: tuple(v + b for v, b in zip(apply(weights, p), bias))))
-    stages.append(("음수를 0으로 접는다", lambda p: tuple(max(0, v + b) for v, b in zip(apply(weights, p), bias))))
+    stages = [("입력", lambda p: p), ("W를 곱한다", lambda p: apply_matrix(weights, p))]
+    stages.append(("b를 더한다", lambda p: tuple(v + b for v, b in zip(apply_matrix(weights, p), bias))))
+    stages.append(("음수를 0으로 접는다", lambda p: tuple(max(0, v + b) for v, b in zip(apply_matrix(weights, p), bias))))
     body = []
     for index, (name, move) in enumerate(stages):
         left = 24 + index * 182

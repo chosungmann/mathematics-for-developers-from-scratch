@@ -516,3 +516,33 @@
   text-align: center;
   font-family: var(--mono-font);
 }
+
+.interactive-figure-select {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  font-size: 0.9em;
+}
+
+.interactive-figure-select select {
+  padding: 0.25em 0.4em;
+  border: 1px solid var(--table-border-color);
+  border-radius: 6px;
+  font: inherit;
+  color: var(--fg);
+  background: var(--bg);
+}
+
+/* 11장: 행렬곱에서 뒤 행렬의 열을 강조한다 */
+
+.matrix-cell.matrix-active-column {
+  border-color: #059669;
+  font-weight: bold;
+  background: #d1fae5;
+}
+
+.matrix-cell.matrix-active-result {
+  border-color: #d97706;
+  font-weight: bold;
+  background: #fef3c7;
+}

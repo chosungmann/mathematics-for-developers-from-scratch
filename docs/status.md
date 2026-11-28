@@ -4,7 +4,7 @@
 
 ## 다음에 할 일
 
-**11장 "행렬곱, 전치, 단위행렬"을 씁니다**(제안서 6절).
+**12장 "신경망의 한 층"을 씁니다**(제안서 6절).
 
 저자는 묻지 말고 처음부터 끝까지 계획대로 진행하라고 했습니다(2026-11-28).
 장을 끝낼 때마다 커밋하고 푸시한 뒤 다음 장으로 넘어갑니다.
@@ -24,6 +24,7 @@
 | 8. 내적 | 2026-11-28 | `dot_product`, `geometric`, `cosine_similarity`, `word_vectors`, `projection`, `pattern_detector` | `ch08_dot`, `ch08_projection` | 두 정의가 같다는 것은 증명하지 않고 한 경우로 납득시킨 뒤 난수 200쌍으로 테스트. 단어 벡터는 손으로 지어낸 것임을 본문에 밝힘 |
 | 9. 행렬 | 2026-11-28 | `matrix_basics`, `matrix_vector`, `shape_error`, `column_view`, `network_layer`, `embedding_lookup` | `ch09_matrix_vector` | 행의 눈과 열의 눈을 모두 소개(열의 눈은 10장의 준비). 0장의 신경망을 행렬로 다시 계산 |
 | 10. 행렬은 공간을 변형하는 함수다 | 2026-11-28 | `basis_vectors`, `gallery`, `rotation`, `plot_shear`, `collapse`, `layer_as_transformation` | `ch10_transform` | XOR의 네 점이 가운데 층에서 곱하기·더하기·접기로 옮겨지는 과정을 그림으로 보임. 행렬식은 이름과 "넓이가 몇 배"라는 뜻만 소개(자세한 것은 다음 판) |
+| 11. 행렬곱, 전치, 단위행렬 | 2026-11-28 | `product`, `composition`, `shapes`, `identity`, `transpose`, `layers_collapse`, `pairwise` | `ch11_order`, `ch11_entries` | 역행렬은 뜻과 `np.linalg.inv`의 이름만. 되돌리는 행렬은 손으로 적어 출력이 플랫폼에 따라 달라지지 않게 함. E @ E.T로 어텐션의 QKᵀ를 예고 |
 
 ## 저자가 확인할 것
 
@@ -66,6 +67,11 @@
   화살표 키를 눌러 값이 바뀌고 페이지가 그대로인지 봅니다.
 - SVG 그림의 글자에 `<`나 `>`를 쓸 때는 `&lt;`, `&gt;`로 적습니다.
 - `order.txt`의 순서는 본문에 실행 칸이 나오는 순서와 같게 둡니다.
+- 역행렬이나 분해처럼 선형대수 라이브러리가 푸는 계산의 결과는 실행 칸에서
+  그대로 찍지 않습니다. 맥, 리눅스, 브라우저가 서로 다른 구현을 써서 끝자리나
+  `-0.`이 달라질 수 있습니다. 손으로 적은 값을 쓰거나 반올림해서 찍습니다.
+- 변형한 격자를 그리는 정적인 그림은 `common.py`의 `transformed_panel`을 씁니다.
+- 선택 목록이 필요한 그림은 `figure.js`의 `createSelect`를 씁니다.
 - 신경망과 계산 그래프 같은 그림은 `figure.js`의 `createDiagram`으로
   그립니다.
 
