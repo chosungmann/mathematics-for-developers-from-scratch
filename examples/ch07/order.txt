@@ -1,0 +1,5 @@
+array_basics.py
+add_and_scale.py
+norm.py
+image_as_vector.py
+update_step.py

@@ -238,8 +238,10 @@ export function createPlane(container, { xRange, yRange, aspectRatio = 1.5, equa
       group.addEventListener("pointerup", endDrag);
       group.addEventListener("pointercancel", endDrag);
       group.addEventListener("keydown", (event) => {
-        const stepX = (xMaximum - xMinimum) / 60;
-        const stepY = (yMaximum - yMinimum) / 60;
+        // 한 번 누를 때 눈금 한두 칸쯤 움직인다. 걸음이 너무 작으면 값을
+        // 반올림해 붙이는 그림에서 점이 제자리로 돌아와 버린다.
+        const stepX = (xMaximum - xMinimum) / 24;
+        const stepY = (yMaximum - yMinimum) / 24;
         const moves = {
           ArrowLeft: [-stepX, 0],
           ArrowRight: [stepX, 0],
@@ -289,6 +291,45 @@ export function createPlane(container, { xRange, yRange, aspectRatio = 1.5, equa
         "stroke-width": width,
       }),
     );
+  };
+
+  // 화살표. 벡터를 그릴 때 쓴다. set으로 시작점과 끝점을 옮긴다.
+  plane.addArrow = function ({ color = COLORS.blue, width = 3, dashed = false } = {}) {
+    const markerIdentifier = clipIdentifier + "-arrow-" + color.replace("#", "");
+    if (svg.querySelector("#" + markerIdentifier) === null) {
+      const marker = svgElement("marker", {
+        id: markerIdentifier,
+        viewBox: "0 0 10 10",
+        refX: 8,
+        refY: 5,
+        markerWidth: 5,
+        markerHeight: 5,
+        orient: "auto",
+      });
+      marker.append(svgElement("path", { d: "M0,0 L10,5 L0,10 z", fill: color }));
+      svg.append(marker);
+    }
+    const element = svgElement("line", {
+      stroke: color,
+      "stroke-width": width,
+      "marker-end": `url(#${markerIdentifier})`,
+    });
+    if (dashed) {
+      element.setAttribute("stroke-dasharray", "6 5");
+    }
+    curveLayer.append(element);
+    return {
+      set(x1, y1, x2, y2) {
+        const [screenX1, screenY1] = plane.toScreen(x1, y1);
+        const [screenX2, screenY2] = plane.toScreen(x2, y2);
+        element.setAttribute("x1", screenX1.toFixed(2));
+        element.setAttribute("y1", screenY1.toFixed(2));
+        element.setAttribute("x2", screenX2.toFixed(2));
+        element.setAttribute("y2", screenY2.toFixed(2));
+        // 길이가 0이면 화살촉이 엉뚱한 방향을 가리키므로 숨긴다.
+        element.style.visibility = x1 === x2 && y1 === y2 ? "hidden" : "visible";
+      },
+    };
   };
 
   // 두 점을 잇는 선분. 값이 바뀌면 set으로 옮긴다.

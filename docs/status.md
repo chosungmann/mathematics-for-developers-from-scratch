@@ -4,11 +4,7 @@
 
 ## 다음에 할 일
 
-**7장 "벡터"를 씁니다**(제안서 6절). 2부의 첫 장입니다. 1부(1~6장)는 끝났습니다.
-
-2부부터는 예제가 NumPy를 본격적으로 씁니다. 7장에서 배열을 만드는 법과
-원소별 연산을 처음부터 설명합니다(2장, 3장, 5장, 6장에서 조금씩 미리
-썼습니다).
+**8장 "내적"을 씁니다**(제안서 6절). 2부의 둘째 장입니다.
 
 저자는 묻지 말고 처음부터 끝까지 계획대로 진행하라고 했습니다(2026-11-28).
 장을 끝낼 때마다 커밋하고 푸시한 뒤 다음 장으로 넘어갑니다.
@@ -24,6 +20,7 @@
 | 4. 지수와 로그 | 2026-11-28 | `powers`, `growth`, `euler`, `logarithm`, `log_rules`, `underflow`, `log_sum_exp` | `ch04_exp_log`, `ch04_underflow` | 언더플로와 log-sum-exp까지 다룸. `math.exp`는 넘치면 오류를 내므로 `try`로 잡아 보임 |
 | 5. 각도와 삼각함수 | 2026-11-28 | `radians`, `unit_circle`, `plot_waves`, `frequency`, `cosine_schedule` | `ch05_circle_wave`, `ch05_wave` | 삼각형이 아니라 단위원으로 정의. 코사인 유사도(8장), 위치 인코딩(33장), 코사인 스케줄(31장)을 예고 |
 | 6. 딥러닝의 단골 함수 | 2026-11-28 | `sigmoid`, `plot_activations`, `saturation`, `softmax`, `softmax_stable` | `ch06_activations`, `ch06_softmax` | 수치 미분으로 포화를 보임(14장의 예고). GELU는 자바스크립트에 erf가 없어 근사식으로 그리고, 테스트가 `math.erf`와 대조 |
+| 7. 벡터 | 2026-11-28 | `array_basics`, `add_and_scale`, `norm`, `image_as_vector`, `update_step` | `ch07_addition`, `ch07_scale` | NumPy 배열을 정식으로 소개. 경사 하강법의 한 걸음을 벡터 연산으로 미리 보임 |
 
 ## 저자가 확인할 것
 
@@ -58,6 +55,12 @@
   `equalScale: true`를 줍니다.
 - 함수를 고르거나 범위를 바꾸는 그림은 `mount` 안에서 컨테이너를 비우고
   다시 그립니다(`ch06_activations`).
+- 벡터는 `plane.addArrow`로 그립니다.
+- **브라우저 확인에 키보드를 넣습니다.** mdBook은 화살표 키로 앞뒤 장을
+  넘기는데, 7장을 쓰다가 그림의 점에서 화살표 키를 누르면 페이지가 넘어가
+  버리는 것을 발견했습니다. `loader.js`가 실행 칸과 그림 안의 키 입력을
+  문서로 올려 보내지 않게 막았습니다. 장을 확인할 때 점에 초점을 두고
+  화살표 키를 눌러 값이 바뀌고 페이지가 그대로인지 봅니다.
 - 신경망과 계산 그래프 같은 그림은 `figure.js`의 `createDiagram`으로
   그립니다.
 
