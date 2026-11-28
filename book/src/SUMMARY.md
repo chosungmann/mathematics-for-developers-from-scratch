@@ -28,7 +28,7 @@
 - [미분 규칙](part3/ch15_differentiation_rules.md)
 - [연쇄 법칙](part3/ch16_chain_rule.md)
 - [적분](part3/ch17_integration.md)
-- [편미분과 그래디언트]()
+- [편미분과 그래디언트](part3/ch18_partial_derivatives_and_gradients.md)
 - [손실 함수와 경사 하강법]()
 - [SGD, 모멘텀, Adam]()
 - [벡터와 행렬의 미분]()

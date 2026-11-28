@@ -117,6 +117,10 @@ export function createPlane(container, { xRange, yRange, aspectRatio = 1.5, equa
         "text-anchor": "middle",
         "font-size": 15,
         fill: COLORS.muted,
+        stroke: "#ffffff",
+        "stroke-width": 3,
+        "paint-order": "stroke",
+        "stroke-linejoin": "round",
       });
       label.textContent = formatTick(x, xStep);
       svg.append(label);
@@ -132,6 +136,10 @@ export function createPlane(container, { xRange, yRange, aspectRatio = 1.5, equa
         "text-anchor": "end",
         "font-size": 15,
         fill: COLORS.muted,
+        stroke: "#ffffff",
+        "stroke-width": 3,
+        "paint-order": "stroke",
+        "stroke-linejoin": "round",
       });
       label.textContent = formatTick(y, yStep);
       svg.append(label);
@@ -331,6 +339,99 @@ export function createPlane(container, { xRange, yRange, aspectRatio = 1.5, equa
         element.style.visibility = x1 === x2 && y1 === y2 ? "hidden" : "visible";
       },
     };
+  };
+
+  // 입력이 둘인 함수 f(x, y)를 위에서 내려다본 지도로 그린다.
+  // 낮은 곳은 짙은 파랑, 높은 곳은 옅은 색으로 칠하고, levels에 적은 높이마다 등고선을 긋는다.
+  // 값이 바뀌면 update()를 부른다.
+  plane.addContours = function (surface, { levels, columns = 44, rows = 32, minimum = null, maximum = null }) {
+    // 격자와 축, 눈금 숫자가 지도 위에 보이도록 배경 바로 다음에 끼워 넣는다.
+    const group = svgElement("g", { "clip-path": `url(#${clipIdentifier})` });
+    svg.insertBefore(group, svg.children[1]);
+    const cellWidth = (xMaximum - xMinimum) / columns;
+    const cellHeight = (yMaximum - yMinimum) / rows;
+
+    function shade(ratio) {
+      // 짙은 파랑(낮음)에서 옅은 노랑(높음)으로.
+      const stops = [
+        [59, 130, 246],
+        [147, 197, 253],
+        [219, 234, 254],
+        [254, 249, 195],
+      ];
+      const position = clamp(ratio, 0, 1) * (stops.length - 1);
+      const index = Math.min(stops.length - 2, Math.floor(position));
+      const mix = position - index;
+      const color = stops[index].map((channel, i) => Math.round(channel + (stops[index + 1][i] - channel) * mix));
+      return `rgb(${color.join(",")})`;
+    }
+
+    const contours = {
+      update() {
+        group.replaceChildren();
+        const values = [];
+        for (let row = 0; row <= rows; row++) {
+          values.push([]);
+          for (let column = 0; column <= columns; column++) {
+            values[row].push(surface(xMinimum + column * cellWidth, yMinimum + row * cellHeight));
+          }
+        }
+        const flat = values.flat().filter(Number.isFinite);
+        const low = minimum ?? Math.min(...flat);
+        const high = maximum ?? Math.max(...flat);
+        for (let row = 0; row < rows; row++) {
+          for (let column = 0; column < columns; column++) {
+            const middle = surface(xMinimum + (column + 0.5) * cellWidth, yMinimum + (row + 0.5) * cellHeight);
+            const [left, bottom] = plane.toScreen(xMinimum + column * cellWidth, yMinimum + row * cellHeight);
+            const [right, top] = plane.toScreen(xMinimum + (column + 1) * cellWidth, yMinimum + (row + 1) * cellHeight);
+            group.append(
+              svgElement("rect", {
+                x: left.toFixed(2),
+                y: top.toFixed(2),
+                width: (right - left + 0.6).toFixed(2),
+                height: (bottom - top + 0.6).toFixed(2),
+                fill: shade((middle - low) / (high - low || 1)),
+              }),
+            );
+          }
+        }
+        // 등고선: 칸마다 네 귀퉁이의 값을 보고, 높이가 level인 선이 지나가는 변 위의 점을 잇는다.
+        for (const level of levels) {
+          let description = "";
+          for (let row = 0; row < rows; row++) {
+            for (let column = 0; column < columns; column++) {
+              const corners = [
+                [column, row, values[row][column]],
+                [column + 1, row, values[row][column + 1]],
+                [column + 1, row + 1, values[row + 1][column + 1]],
+                [column, row + 1, values[row + 1][column]],
+              ];
+              const crossings = [];
+              for (let edge = 0; edge < 4; edge++) {
+                const [x1, y1, v1] = corners[edge];
+                const [x2, y2, v2] = corners[(edge + 1) % 4];
+                if (v1 < level !== v2 < level) {
+                  const mix = (level - v1) / (v2 - v1);
+                  crossings.push(
+                    plane.toScreen(
+                      xMinimum + (x1 + (x2 - x1) * mix) * cellWidth,
+                      yMinimum + (y1 + (y2 - y1) * mix) * cellHeight,
+                    ),
+                  );
+                }
+              }
+              for (let index = 0; index + 1 < crossings.length; index += 2) {
+                const [a, b] = [crossings[index], crossings[index + 1]];
+                description += `M${a[0].toFixed(1)},${a[1].toFixed(1)}L${b[0].toFixed(1)},${b[1].toFixed(1)}`;
+              }
+            }
+          }
+          group.append(svgElement("path", { d: description, fill: "none", stroke: "#1f2933", "stroke-width": 0.8, "stroke-opacity": 0.55 }));
+        }
+      },
+    };
+    contours.update();
+    return contours;
   };
 
   // 다각형. set에 수학 좌표의 꼭짓점 목록을 준다.

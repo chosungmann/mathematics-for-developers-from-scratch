@@ -43,12 +43,14 @@ def flatten(items):
             yield from flatten(item)
 
 
-def text(x, y, content, fill=INK, size=14, anchor="middle", weight="normal", monospace=False):
+def text(x, y, content, fill=INK, size=14, anchor="middle", weight="normal", monospace=False, halo=False):
     # 고정폭 글자는 코드이므로 들여쓰기의 빈칸을 지킨다.
     family = f" {MONOSPACE} xml:space='preserve'" if monospace else ""
+    # halo: 글자 둘레에 흰 테두리를 둘러 색칠된 배경 위에서도 읽히게 한다.
+    outline = " stroke='#ffffff' stroke-width='3' paint-order='stroke' stroke-linejoin='round'" if halo else ""
     return (
         f"<text x='{x}' y='{y}' fill='{fill}' font-size='{size}' "
-        f"text-anchor='{anchor}' font-weight='{weight}'{family}>{content}</text>"
+        f"text-anchor='{anchor}' font-weight='{weight}'{family}{outline}>{content}</text>"
     )
 
 
@@ -120,13 +122,13 @@ class Plane:
             x, _ = self.point(tick, 0)
             parts.append(line(x, self.top, x, self.top + self.height, GRID, 1))
             _, y = self.point(0, axis_y)
-            parts.append(text(x, y + 18, format_number(tick), MUTED, 12))
+            parts.append(text(x, y + 18, format_number(tick), MUTED, 12, halo=True))
         for tick in y_ticks:
             _, y = self.point(0, tick)
             parts.append(line(self.left, y, self.left + self.width, y, GRID, 1))
             x, _ = self.point(axis_x, 0)
             if tick != 0 or axis_x != 0:
-                parts.append(text(x - 8, y + 4, format_number(tick), MUTED, 12, anchor="end"))
+                parts.append(text(x - 8, y + 4, format_number(tick), MUTED, 12, anchor="end", halo=True))
         x1, y1 = self.point(x_minimum, axis_y)
         x2, y2 = self.point(x_maximum, axis_y)
         parts.append(line(x1, y1, x2, y2, INK, 1.5))
@@ -160,6 +162,68 @@ class Plane:
 
 
 # 변형을 알아보기 쉽게 좌우와 위아래가 다른 글자 F 모양을 쓴다.
+def shade(ratio):
+    """등고선 지도의 색. 낮은 곳은 짙은 파랑, 높은 곳은 옅은 노랑. figure.js의 addContours와 같다."""
+    stops = [(59, 130, 246), (147, 197, 253), (219, 234, 254), (254, 249, 195)]
+    position = min(1.0, max(0.0, ratio)) * (len(stops) - 1)
+    index = min(len(stops) - 2, int(position))
+    mix = position - index
+    color = [round(a + (b - a) * mix) for a, b in zip(stops[index], stops[index + 1])]
+    return "rgb({},{},{})".format(*color)
+
+
+def contour_map(plane, surface, levels, columns=44, rows=32, minimum=None, maximum=None):
+    """입력이 둘인 함수 surface(x, y)를 위에서 내려다본 지도로 그린다."""
+    x_minimum, x_maximum = plane.x_range
+    y_minimum, y_maximum = plane.y_range
+    cell_width = (x_maximum - x_minimum) / columns
+    cell_height = (y_maximum - y_minimum) / rows
+    values = [
+        [surface(x_minimum + column * cell_width, y_minimum + row * cell_height) for column in range(columns + 1)]
+        for row in range(rows + 1)
+    ]
+    flat = [value for row in values for value in row]
+    low = min(flat) if minimum is None else minimum
+    high = max(flat) if maximum is None else maximum
+    parts = []
+    for row in range(rows):
+        for column in range(columns):
+            middle = surface(x_minimum + (column + 0.5) * cell_width, y_minimum + (row + 0.5) * cell_height)
+            left, bottom = plane.point(x_minimum + column * cell_width, y_minimum + row * cell_height)
+            right, top = plane.point(x_minimum + (column + 1) * cell_width, y_minimum + (row + 1) * cell_height)
+            parts.append(
+                f"<rect x='{left:.2f}' y='{top:.2f}' width='{right - left + 0.6:.2f}' height='{bottom - top + 0.6:.2f}' "
+                f"fill='{shade((middle - low) / ((high - low) or 1))}'/>"
+            )
+    for level in levels:
+        description = []
+        for row in range(rows):
+            for column in range(columns):
+                corners = [
+                    (column, row, values[row][column]),
+                    (column + 1, row, values[row][column + 1]),
+                    (column + 1, row + 1, values[row + 1][column + 1]),
+                    (column, row + 1, values[row + 1][column]),
+                ]
+                crossings = []
+                for edge in range(4):
+                    x1, y1, v1 = corners[edge]
+                    x2, y2, v2 = corners[(edge + 1) % 4]
+                    if (v1 < level) != (v2 < level):
+                        mix = (level - v1) / (v2 - v1)
+                        crossings.append(
+                            plane.point(
+                                x_minimum + (x1 + (x2 - x1) * mix) * cell_width,
+                                y_minimum + (y1 + (y2 - y1) * mix) * cell_height,
+                            )
+                        )
+                for index in range(0, len(crossings) - 1, 2):
+                    (ax, ay), (bx, by) = crossings[index], crossings[index + 1]
+                    description.append(f"M{ax:.1f},{ay:.1f}L{bx:.1f},{by:.1f}")
+        parts.append(f"<path d='{''.join(description)}' fill='none' stroke='{INK}' stroke-width='0.8' stroke-opacity='0.55'/>")
+    return parts
+
+
 LETTER = [(0, 0), (0.6, 0), (0.6, 1), (1.4, 1), (1.4, 1.6), (0.6, 1.6), (0.6, 2.2), (1.8, 2.2), (1.8, 2.8), (0, 2.8)]
 
 

@@ -1,0 +1,6 @@
+partial_derivatives.py
+mixed_terms.py
+gradient.py
+step_downhill.py
+two_paths.py
+line_fit_gradient.py
