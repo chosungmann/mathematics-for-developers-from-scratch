@@ -14,6 +14,7 @@ export const COLORS = {
   blue: "#2563eb",
   orange: "#d97706",
   green: "#059669",
+  red: "#dc2626",
 };
 
 const SVG_NAMESPACE = "http://www.w3.org/2000/svg";

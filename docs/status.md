@@ -4,12 +4,12 @@
 
 ## 다음에 할 일
 
-**24장 "확률변수와 분포"를 씁니다**(제안서 6절). 4부의 둘째 장입니다.
+**25장 "데이터를 요약하는 통계"를 씁니다**(제안서 6절). 4부의 셋째 장입니다.
 
-24장은 이산과 연속, 기댓값, 분산, 베르누이·범주형·정규분포입니다. 움직이는
-그림은 평균과 표준편차로 분포 모양을 바꾸고 표본을 뽑는 것입니다. 17장이
-종 모양 곡선의 넓이를, 23장이 "확률은 넓이, 많이 해 보면 비율이 다가간다"를
-다뤘습니다.
+25장은 평균, 분산, 표준화, 공분산과 상관입니다. 움직이는 그림은 점 구름을
+끌어 상관계수를 바꾸는 것입니다. 24장이 분포의 기댓값과 분산, "옮기고
+늘리기"(E[aX + b], Var[aX + b]), 표본이라는 말을 다뤘습니다. 25장은 분포가
+아니라 손에 든 데이터에서 같은 것을 구합니다.
 
 저자는 묻지 말고 처음부터 끝까지 계획대로 진행하라고 했습니다(2026-11-28).
 장을 끝낼 때마다 커밋하고 푸시한 뒤 다음 장으로 넘어갑니다.
@@ -42,6 +42,7 @@
 | 21. 벡터와 행렬의 미분 | 2026-11-28 | `jacobian_of_linear`, `jacobian_kinds`, `layer_gradients`, `check_gradients`, `batch_gradients`, `linear_backward` | `ch21_jacobian`, `ch21_shapes` | 층의 그래디언트 세 식을 "모양을 맞추면 식이 정해진다"로 이끌고, 원소별로 따져 확인한 뒤 수치 미분으로 검사. 12장의 `Linear`에 `backward`를 더함(28장이 이것을 씀) |
 | 22. 역전파 완전 해부 | 2026-11-28 | `by_hand`, `value_class`, `use_value`, `accumulate`, `train_xor`, `plot_xor_loss` | `ch22_graph`, `ch22_neuron` | 계산 그래프를 손으로 거꾸로 따라간 뒤 자동 미분 클래스 `Value`를 만들어 0장의 XOR 신경망을 학습. `Value`의 그래디언트는 PyTorch 2.15.0의 값과 대조(`reference/ch22_expected.json`) |
 | 23. 확률의 기초 | 2026-11-28 | `dice_frequency`, `two_dice`, `conditional`, `independence`, `bayes_by_counting`, `bayes_rule`, `plot_posterior`, `simulate_screening`, `sentence_probability` | `ch23_frequency`, `ch23_area` | 확률을 넓이로 설명. 조건부 확률은 "세계를 좁힌다". 베이즈 정리는 만 명을 세어 본 뒤 식으로. 표기는 P(A, B)와 P(A \| B). 사전·사후 확률과 가능도라는 이름을 소개(26장의 준비) |
+| 24. 확률변수와 분포 | 2026-11-28 | `expectation`, `sample_mean`, `bernoulli`, `categorical`, `normal_density`, `plot_normal_samples`, `shift_and_scale`, `plot_average_of_dice` | `ch24_balance`, `ch24_normal` | 확률변수를 "부를 때마다 다른 값을 돌려주는 함수", 분포를 그 명세서로 설명. 기댓값은 무게중심. 정규분포의 68-95-99.7은 수치 적분으로 확인하고 `math.erf`와 대조. μ + σz, 평균의 표준편차 σ/√n, 중심 극한 정리는 주사위 합의 정확한 분포(`np.convolve`)로 보임 |
 
 ## 저자가 확인할 것
 
@@ -131,6 +132,13 @@
   테스트로 알고 따로 실행하려다 실패합니다(23장에서 겪음).
 - 분수로 딱 떨어지는 확률은 표준 라이브러리의 `fractions.Fraction`으로
   보입니다.
+- 그래프를 그리는 예제는 앞 예제가 이미 가져왔더라도 `import matplotlib.pyplot
+  as plt`를 스스로 적습니다. 출력 생성기가 소스에 "matplotlib"이 있는지 보고
+  그림을 저장하기 때문입니다. `examples/test_conventions.py`가 이것과
+  `order.txt`에 빠진 예제가 없는지를 확인합니다.
+- 막대그래프처럼 세로축이 막대를 가르면 안 되는 정적인 그림은 `plane.axes`
+  대신 바닥 선만 그립니다(`scripts/figures/ch24.py`의 `baseline`).
+- `figure.js`의 `COLORS`에 `red`를 더했습니다(정적인 그림의 `RED`와 같은 색).
 
 ## 뼈대에서 정한 것 (2026-11-28)
 

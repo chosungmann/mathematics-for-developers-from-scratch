@@ -1,0 +1,8 @@
+expectation.py
+sample_mean.py
+bernoulli.py
+categorical.py
+normal_density.py
+plot_normal_samples.py
+shift_and_scale.py
+plot_average_of_dice.py
