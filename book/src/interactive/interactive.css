@@ -1,0 +1,113 @@
+/* 실행 칸과 움직이는 그림의 스타일. 색은 mdBook의 테마 변수를 따른다. */
+
+.run-cell,
+.interactive-figure {
+  margin: 1.5em 0;
+  border: 1px solid var(--table-border-color);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.run-cell > pre,
+.run-cell > p {
+  margin: 0;
+}
+
+.run-cell-editor {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 0.8em 1em;
+  border: 0;
+  border-radius: 0;
+  resize: none;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: pre;
+  font-family: var(--mono-font);
+  font-size: var(--code-font-size);
+  line-height: 1.5;
+  tab-size: 4;
+  color: var(--fg);
+  background: var(--quote-bg);
+}
+
+.run-cell-editor:focus-visible {
+  outline: 2px solid var(--links);
+  outline-offset: -2px;
+}
+
+.run-cell-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.5em 1em;
+  border-top: 1px solid var(--table-border-color);
+  background: var(--table-header-bg);
+}
+
+.run-cell-toolbar button,
+.interactive-figure button {
+  padding: 0.3em 0.9em;
+  border: 1px solid var(--table-border-color);
+  border-radius: 6px;
+  font: inherit;
+  font-size: 0.9em;
+  color: var(--fg);
+  background: var(--bg);
+  cursor: pointer;
+}
+
+.run-cell-toolbar button.run-cell-run {
+  border-color: var(--links);
+  color: var(--bg);
+  background: var(--links);
+  font-weight: 600;
+}
+
+.run-cell-toolbar button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.run-cell-status {
+  flex: 1 1 12em;
+  font-size: 0.85em;
+  opacity: 0.85;
+}
+
+.run-cell-status.run-cell-problem {
+  color: #c2410c;
+  opacity: 1;
+}
+
+.run-cell-output {
+  margin: 0;
+  padding: 0.8em 1em;
+  border-top: 1px solid var(--table-border-color);
+  overflow-x: auto;
+  font-family: var(--mono-font);
+  font-size: var(--code-font-size);
+  line-height: 1.5;
+  white-space: pre;
+}
+
+.run-cell-error {
+  color: #c2410c;
+}
+
+/* 그래프는 흰 배경으로 그려지므로, 어두운 테마에서도 흰 바탕 위에 둔다. */
+.run-cell > p:has(img),
+.run-cell-figures:not(:empty) {
+  padding: 0.5em;
+  border-top: 1px solid var(--table-border-color);
+  text-align: center;
+  background: #ffffff;
+}
+
+.run-cell img {
+  max-width: min(100%, 36em);
+  height: auto;
+}
