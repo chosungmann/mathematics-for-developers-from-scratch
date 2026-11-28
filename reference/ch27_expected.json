@@ -1,0 +1,19 @@
+{
+  "torch_version": "2.15.0",
+  "entropy_nats": 1.2130075659799042,
+  "kl_letters_from_skewed_nats": 0.11662245248648473,
+  "kl_skewed_from_letters_nats": 0.09927278218459154,
+  "softmax_temperature_2": [
+    0.40870097338816025,
+    0.24788967101431628,
+    0.19305666990126244,
+    0.15035268569626092
+  ],
+  "cross_entropy_with_soft_target": 1.3862943611198906,
+  "gradient_with_soft_target": [
+    -0.25,
+    0.0,
+    0.125,
+    0.125
+  ]
+}

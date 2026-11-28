@@ -4,16 +4,24 @@
 
 ## 다음에 할 일
 
-**27장 "정보 이론"을 씁니다**(제안서 6절). 4부의 마지막 장입니다.
+**28장 "손글씨 숫자 분류기"를 씁니다**(제안서 6절). 5부 "신경망 조립하기"의
+첫 장입니다. 4부(23~27장)가 끝났습니다.
 
-27장은 정보량, 엔트로피, 교차 엔트로피, KL 발산, 소프트맥스 재방문입니다.
-움직이는 그림은 두 분포의 막대를 바꾸며 세 값을 비교하는 것입니다. 26장이
-교차 엔트로피 손실을 "정답 칸의 확률에 −log"로 유도했고, 이름의 유래를
-27장으로 미뤘습니다.
+28장은 입력, 순전파, 손실, 역전파, 갱신을 수식과 NumPy로 끝까지 만드는
+장입니다. 움직이는 그림은 숫자를 그려 넣고 층별 값을 보는 것이고, 페이지
+안에서 학습합니다. 재료는 이미 있습니다: 12장의 `Linear`, 21장의
+`Linear.backward`, 6장의 ReLU와 소프트맥스, 26장의 교차 엔트로피와 그
+그래디언트 p − y, 20장의 미니배치 SGD, 25장의 입력 표준화.
 
-26장이 뒤 장에 한 약속: 28장의 분류기는 학습을 시작할 때 손실이 log 10 ≈
-2.303 근처여야 하고(연습 3의 풀이), 소프트맥스와 교차 엔트로피의 그래디언트
-p − y에서 역전파를 시작합니다.
+28장에서 정해야 할 것:
+
+- **데이터.** 저장소에 데이터를 넣지 않습니다(AGENTS.md). 브라우저의 실행
+  칸이 내려받을 수 있는 공개 위치와 라이선스를 실제로 열어 확인합니다.
+  내려받기가 어려우면 scikit-learn의 8×8 숫자처럼 작은 데이터나 직접 만든
+  데이터를 검토합니다.
+- **26장이 한 약속.** 학습을 시작할 때 손실이 log 10 ≈ 2.303 근처여야 하고
+  (26장 연습 3의 풀이), 소프트맥스와 교차 엔트로피의 그래디언트 p − y에서
+  역전파를 시작합니다.
 
 저자는 묻지 말고 처음부터 끝까지 계획대로 진행하라고 했습니다(2026-11-28).
 장을 끝낼 때마다 커밋하고 푸시한 뒤 다음 장으로 넘어갑니다.
@@ -49,6 +57,7 @@ p − y에서 역전파를 시작합니다.
 | 24. 확률변수와 분포 | 2026-11-28 | `expectation`, `sample_mean`, `bernoulli`, `categorical`, `normal_density`, `plot_normal_samples`, `shift_and_scale`, `plot_average_of_dice` | `ch24_balance`, `ch24_normal` | 확률변수를 "부를 때마다 다른 값을 돌려주는 함수", 분포를 그 명세서로 설명. 기댓값은 무게중심. 정규분포의 68-95-99.7은 수치 적분으로 확인하고 `math.erf`와 대조. μ + σz, 평균의 표준편차 σ/√n, 중심 극한 정리는 주사위 합의 정확한 분포(`np.convolve`)로 보임 |
 | 25. 데이터를 요약하는 통계 | 2026-11-28 | `mean_and_median`, `variance_by_hand`, `sample_variance`, `standardize`, `covariance`, `plot_correlation`, `covariance_matrix`, `standardize_for_descent` | `ch25_outlier`, `ch25_correlation` | 책은 분산을 N으로 나누기로 하고, N − 1(PyTorch의 기본값, `reference/ch25_expected.json`)은 시뮬레이션으로 까닭을 보임. 공분산은 평균까지 그린 사각형의 넓이. 상관계수가 가운데를 맞춘 벡터의 코사인 유사도임을 8장과 연결. 표준화가 손실의 골짜기를 둥글게 한다는 것을 경사 하강법으로 확인 |
 | 26. 최대가능도 추정 | 2026-11-28 | `coin_likelihood`, `plot_likelihood`, `log_likelihood`, `binary_cross_entropy`, `cross_entropy`, `fit_normal`, `mse_from_likelihood`, `gradient_of_cross_entropy` | `ch26_coin`, `ch26_fit` | 4부의 마일스톤: 평균 제곱 오차와 교차 엔트로피를 음의 로그 가능도에서 유도하고 코드로 확인. 동전에서 시작해 미분으로 꼭대기를 찾음. 손실의 값과 p − y 그래디언트를 PyTorch와 대조(`reference/ch26_expected.json`) |
+| 27. 정보 이론 | 2026-11-28 | `information`, `entropy`, `plot_coin_entropy`, `cross_entropy_and_divergence`, `one_hot`, `temperature`, `match_distribution` | `ch27_distributions`, `ch27_temperature` | 정보량 → 엔트로피 → 교차 엔트로피 → KL 발산 순으로 쌓음. 앞쪽은 비트(스무고개, 부호의 평균 길이), 손실로 돌아올 때 내트로 바꿈. 정답이 원-핫이면 교차 엔트로피가 26장의 손실과 같다는 것으로 이름을 설명. 온도와 2^엔트로피로 34장을 예고. PyTorch와 대조(`reference/ch27_expected.json`) |
 
 ## 저자가 확인할 것
 

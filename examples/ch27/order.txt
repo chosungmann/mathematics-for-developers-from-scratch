@@ -1,0 +1,7 @@
+information.py
+entropy.py
+plot_coin_entropy.py
+cross_entropy_and_divergence.py
+one_hot.py
+temperature.py
+match_distribution.py
