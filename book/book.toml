@@ -18,3 +18,6 @@ preferred-dark-theme = "navy"
 
 [output.html.search]
 enable = true
+
+[preprocessor.katex]
+after = ["links"]
