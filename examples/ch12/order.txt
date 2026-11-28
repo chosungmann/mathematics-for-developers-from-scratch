@@ -1,0 +1,6 @@
+neuron.py
+layer.py
+batch.py
+linear_class.py
+parameter_count.py
+xor_batch.py

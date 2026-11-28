@@ -546,3 +546,69 @@
   font-weight: bold;
   background: #fef3c7;
 }
+
+/* 12장: 층의 모양 계산기 */
+
+.shapes-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6em 0.8em;
+  min-height: 9em;
+}
+
+.shapes-block {
+  text-align: center;
+}
+
+.shapes-rectangle {
+  margin: 0 auto;
+  border: 1.5px solid;
+  border-radius: 3px;
+  background-image:
+    linear-gradient(to right, rgba(31, 41, 51, 0.18) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(31, 41, 51, 0.18) 1px, transparent 1px);
+}
+
+.shapes-input {
+  border-color: #d97706;
+  background-color: #fef3c7;
+}
+
+.shapes-weight {
+  border-color: #2563eb;
+  background-color: #dbeafe;
+}
+
+.shapes-bias {
+  border-color: #059669;
+  background-color: #d1fae5;
+}
+
+.shapes-output {
+  border-color: #6b7280;
+  background-color: #f3f4f6;
+}
+
+.shapes-label {
+  margin-top: 0.3em;
+  font-family: var(--mono-font);
+  font-size: 0.85em;
+}
+
+.shapes-operator {
+  font-size: 1.3em;
+  color: #6b7280;
+}
+
+.shapes-explanation {
+  margin-top: 0.8em;
+  text-align: center;
+}
+
+.shapes-count {
+  text-align: center;
+  font-size: 0.9em;
+  color: #6b7280;
+}
