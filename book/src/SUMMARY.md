@@ -59,9 +59,9 @@
 
 ---
 
-[부록 A. 기호 사전과 그리스 문자 표]()
-[부록 B. 미분 공식표]()
-[부록 C. 공식 한 장 요약]()
+[부록 A. 기호 사전과 그리스 문자 표](appendix/a_symbols.md)
+[부록 B. 미분 공식표](appendix/b_derivatives.md)
+[부록 C. 공식 한 장 요약](appendix/c_summary.md)
 [부록 D. 연습 문제 풀이](appendix/d_solutions.md)
-[부록 E. 다음 판 예고]()
+[부록 E. 다음 판 예고](appendix/e_next_edition.md)
 [실험실](playground.md)

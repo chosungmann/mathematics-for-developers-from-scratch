@@ -302,6 +302,8 @@ $\mathbf{W}\mathbf{x} + \mathbf{b}$예요. 큰 언어 모델의 매개변수는 
 
 ## 세 줄 요약
 
+<!-- ANCHOR: summary -->
+
 - 칸 하나는 $z = \mathbf{w} \cdot \mathbf{x} + b$로 공간을 둘로 갈라요.
   가중치가 경계의 방향을, 편향이 경계의 위치를 정해요.
 - 칸을 쌓은 층은 $\mathbf{a} = f(\mathbf{W}\mathbf{x} + \mathbf{b})$예요.
@@ -309,6 +311,8 @@ $\mathbf{W}\mathbf{x} + \mathbf{b}$예요. 큰 언어 모델의 매개변수는 
   입력 × 출력 + 출력 개예요.
 - 데이터를 행으로 쌓은 배치는 $\mathbf{X}\mathbf{W}^\top + \mathbf{b}$로
   한 번에 계산해요. 행의 수는 그대로이고 열의 수만 바뀌어요.
+
+<!-- ANCHOR_END: summary -->
 
 ## 연습 문제
 

@@ -13,7 +13,13 @@ volumes on other topics.
 - Read online: <https://chosungmann.github.io/mathematics-for-developers-from-scratch/>
 - Proposal: [docs/proposal.md](docs/proposal.md)
 
-The book is a work in progress. Chapters are published as they are completed.
+The first draft is complete: chapters 0 to 36 and appendices A to E. It has
+not yet been read end to end by its author; see
+[docs/status.md](docs/status.md) for what remains to be checked.
+
+Chapter 28 uses a small public dataset that is not stored in this
+repository. Before running the tests, download it with
+`python3 scripts/download_data.py`.
 
 ## Repository layout
 
@@ -21,7 +27,8 @@ The book is a work in progress. Chapters are published as they are completed.
 | --- | --- |
 | `book/` | mdBook sources for the book, and the JavaScript for the Python cells and interactive figures (`book/src/interactive/`) |
 | `examples/` | The Python examples shown in the book, and their tests |
-| `scripts/` | Generators for figures and stored outputs |
+| `scripts/` | Generators for figures and stored outputs, and the data downloader |
+| `reference/` | Scripts that record values from PyTorch for the tests to compare against |
 | `docs/` | Proposal, plans, and notes |
 
 ## Building the book locally
