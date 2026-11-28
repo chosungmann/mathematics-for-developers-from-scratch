@@ -434,6 +434,34 @@ export function createPlane(container, { xRange, yRange, aspectRatio = 1.5, equa
     return contours;
   };
 
+  // 여러 점을 차례로 잇는 꺾은선과, 점마다 찍는 작은 동그라미. 지나온 길을 그릴 때 쓴다.
+  plane.addPath = function ({ color = COLORS.orange, width = 2, dots = true } = {}) {
+    const group = svgElement("g");
+    curveLayer.append(group);
+    return {
+      set(points) {
+        group.replaceChildren();
+        const screen = points.map(([x, y]) => plane.toScreen(x, y));
+        if (screen.length > 1) {
+          group.append(
+            svgElement("polyline", {
+              points: screen.map(([x, y]) => `${x.toFixed(1)},${clamp(y, -1e4, 1e4).toFixed(1)}`).join(" "),
+              fill: "none",
+              stroke: color,
+              "stroke-width": width,
+              "stroke-linejoin": "round",
+            }),
+          );
+        }
+        if (dots) {
+          for (const [x, y] of screen) {
+            group.append(svgElement("circle", { cx: x.toFixed(1), cy: clamp(y, -1e4, 1e4).toFixed(1), r: 3.5, fill: color, stroke: "#ffffff", "stroke-width": 1 }));
+          }
+        }
+      },
+    };
+  };
+
   // 다각형. set에 수학 좌표의 꼭짓점 목록을 준다.
   plane.addPolygon = function ({ color = COLORS.orange, fill = "#fef3c7", opacity = 0.85 } = {}) {
     const element = svgElement("polygon", {

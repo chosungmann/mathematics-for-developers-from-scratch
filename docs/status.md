@@ -4,11 +4,11 @@
 
 ## 다음에 할 일
 
-**19장 "손실 함수와 경사 하강법"을 씁니다**(제안서 6절).
+**20장 "SGD, 모멘텀, Adam"을 씁니다**(제안서 6절).
 
-19장의 움직이는 그림은 "출발점과 학습률을 골라 공 굴리기"입니다. 18장에서 만든 등고선
-도우미(`plane.addContours`)와 지형들(`ch18_surfaces.js`)을 이어서 씁니다. 18장의 직선 맞추기
-예(`line_fit_gradient`)도 19장에서 끝까지 학습시킵니다.
+20장의 움직이는 그림은 "같은 지형에서 최적화 방법들 경주"입니다. 19장의 지형들
+(`ch19_terrains.js`)과 지나온 길을 그리는 `plane.addPath`를 이어서 씁니다. 19장에서 길쭉한
+골짜기에서 지그재그로 느려지는 것을 보였으니, 20장은 그것을 푸는 이야기로 시작합니다.
 
 저자는 묻지 말고 처음부터 끝까지 계획대로 진행하라고 했습니다(2026-11-28).
 장을 끝낼 때마다 커밋하고 푸시한 뒤 다음 장으로 넘어갑니다.
@@ -36,6 +36,7 @@
 | 16. 연쇄 법칙 | 2026-11-28 | `chain_basic`, `sigmoid_derivation`, `neuron_loss`, `one_update`, `vanishing` | `ch16_gears`, `ch16_neuron` | 시그모이드의 도함수를 유도. 칸 하나의 dL/dw를 손으로 계산하고 한 걸음 학습. 국소 기울기와 역전파라는 말을 처음 소개. 갈래가 갈리는 경우(여러 경로의 합)는 18장과 22장으로 미룸 |
 | 17. 적분 | 2026-11-28 | `riemann_sum`, `plot_bars`, `integrate`, `fundamental_theorem`, `bell_curve`, `sampling_average` | `ch17_riemann`, `ch17_accumulate` | 적분하는 기술은 다루지 않고 뜻만. 넓이가 확률이라는 것과 종 모양 곡선의 68%, 95%를 수치 적분으로 보임(24장의 준비). 뽑아서 평균 내는 것이 적분을 대신한다는 것으로 미니배치를 예고 |
 | 18. 편미분과 그래디언트 | 2026-11-28 | `partial_derivatives`, `mixed_terms`, `gradient`, `step_downhill`, `two_paths`, `line_fit_gradient` | `ch18_slice`, `ch18_gradient` | 그래디언트가 가장 가파른 방향인 까닭을 8장의 내적으로 설명. 여러 길의 기울기는 더한다는 규칙을 소개(22장의 준비). 직선 맞추기의 손실 지형과 그래디언트 |
+| 19. 손실 함수와 경사 하강법 | 2026-11-28 | `training_loop`, `plot_loss_curve`, `learning_rates`, `divergence`, `local_minimum`, `saddle` | `ch19_learning_rate`, `ch19_descent` | 직선 맞추기를 끝까지 학습. 포물선에서 걸음마다 (1 − 2η)배가 된다는 것으로 학습률을 분석. 발산이 inf를 거쳐 nan이 되는 것을 실행 칸으로 보임. PyTorch 학습 코드와의 대응(실행 칸 아님) |
 
 ## 저자가 확인할 것
 
@@ -102,6 +103,8 @@
   모든 그림에 적용).
 - 여러 그림이 함께 쓰는 자료는 `figures/` 아래에 따로 모듈로 두고
   가져옵니다(`ch18_surfaces.js`).
+- 파이썬에서 `x ** 2`는 넘치면 `OverflowError`를 내지만 `x * x`는 `inf`를
+  돌려줍니다. 넘치는 것을 보이는 예제에서는 곱셈으로 씁니다.
 - 신경망과 계산 그래프 같은 그림은 `figure.js`의 `createDiagram`으로
   그립니다.
 
