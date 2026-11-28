@@ -291,3 +291,85 @@
   line-height: 1.7;
   white-space: pre-wrap;
 }
+
+/* 2장: 비트를 켜고 끄는 그림 */
+
+.float-bits {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+
+.interactive-figure .float-bit {
+  width: 2em;
+  padding: 0.35em 0;
+  border-width: 1.5px;
+  border-radius: 4px;
+  font-family: var(--mono-font);
+  font-size: 1.1em;
+  color: #1f2933;
+}
+
+.interactive-figure .float-bit[aria-pressed="true"] {
+  font-weight: bold;
+}
+
+.interactive-figure .float-bit.float-sign {
+  margin-right: 8px;
+  border-color: #dc2626;
+  background: #fee2e2;
+}
+
+.interactive-figure .float-bit.float-exponent {
+  border-color: #059669;
+  background: #d1fae5;
+}
+
+.interactive-figure .float-bit.float-exponent + .float-fraction {
+  margin-left: 8px;
+}
+
+.interactive-figure .float-bit.float-fraction {
+  border-color: #2563eb;
+  background: #dbeafe;
+}
+
+.float-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.3em 1.2em;
+  margin: 0.5em 0 0.8em;
+  font-size: 0.85em;
+  font-weight: bold;
+}
+
+.float-legend .float-sign {
+  color: #dc2626;
+}
+
+.float-legend .float-exponent {
+  color: #059669;
+}
+
+.float-legend .float-fraction {
+  color: #2563eb;
+}
+
+.float-steps {
+  font-family: var(--mono-font);
+  font-size: 0.9em;
+  line-height: 1.7;
+}
+
+.float-value {
+  margin-top: 0.5em;
+  font-size: 1.3em;
+  font-weight: bold;
+}
+
+.float-gap {
+  font-size: 0.9em;
+  color: #6b7280;
+}

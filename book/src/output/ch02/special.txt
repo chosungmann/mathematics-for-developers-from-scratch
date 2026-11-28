@@ -1,0 +1,5 @@
+너무 큰 수: inf
+무한대 - 무한대: nan
+nan + 1: nan
+nan == nan: False
+nan인지 확인: True

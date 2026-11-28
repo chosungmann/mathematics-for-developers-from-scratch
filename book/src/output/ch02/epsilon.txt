@@ -1,0 +1,2 @@
+log(0)은 계산할 수 없다: expected a positive input, got 0.0
+아주 작은 수를 더하면: -16.11809565095832
