@@ -44,7 +44,8 @@ def flatten(items):
 
 
 def text(x, y, content, fill=INK, size=14, anchor="middle", weight="normal", monospace=False):
-    family = f" {MONOSPACE}" if monospace else ""
+    # 고정폭 글자는 코드이므로 들여쓰기의 빈칸을 지킨다.
+    family = f" {MONOSPACE} xml:space='preserve'" if monospace else ""
     return (
         f"<text x='{x}' y='{y}' fill='{fill}' font-size='{size}' "
         f"text-anchor='{anchor}' font-weight='{weight}'{family}>{content}</text>"

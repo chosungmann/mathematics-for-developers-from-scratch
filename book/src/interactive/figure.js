@@ -429,3 +429,31 @@ export function createDiagram(container, { width, height }) {
 export function formatNumber(value, decimals = 1) {
   return value.toFixed(decimals).replace("-", "−");
 }
+
+// 그림 아래 조작부에 버튼을 놓는다.
+export function createButton(container, { label, onClick }) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = label;
+  button.addEventListener("click", onClick);
+  controls(container).append(button);
+  return button;
+}
+
+// 글과 코드로 이루어진 그림을 위한 빈 판. 흰 배경 위에 HTML을 직접 놓는다.
+export function createPanel(container) {
+  const panel = document.createElement("div");
+  panel.className = "interactive-figure-panel";
+  container.append(panel);
+  return panel;
+}
+
+// 태그 이름, 클래스, 글자로 HTML 요소를 만든다.
+export function htmlElement(name, className = "", text = "") {
+  const element = document.createElement(name);
+  if (className !== "") {
+    element.className = className;
+  }
+  element.textContent = text;
+  return element;
+}

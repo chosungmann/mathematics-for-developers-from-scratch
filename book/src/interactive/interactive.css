@@ -183,3 +183,111 @@
   text-align: right;
   font-family: var(--mono-font);
 }
+
+/* 글과 코드로 이루어진 그림. 정적인 그림과 같은 색을 쓴다. */
+
+.interactive-figure-panel {
+  padding: 1em;
+  color: #1f2933;
+  background: #ffffff;
+}
+
+.interactive-figure-controls button {
+  align-self: center;
+}
+
+.interactive-figure-controls button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.sigma-figure {
+  display: grid;
+  grid-template-columns: minmax(12em, 1fr) minmax(16em, 1.4fr);
+  gap: 1em 1.5em;
+  align-items: center;
+}
+
+@media (max-width: 34em) {
+  .sigma-figure {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sigma-formula {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  align-items: center;
+  column-gap: 0.4em;
+}
+
+.sigma-limits {
+  text-align: center;
+  line-height: 1;
+}
+
+.sigma-upper {
+  font-size: 1.3em;
+  font-weight: bold;
+  color: #059669;
+}
+
+.sigma-symbol {
+  font-size: 4em;
+  line-height: 1;
+}
+
+.sigma-lower {
+  font-size: 1.2em;
+  font-weight: bold;
+  color: #d97706;
+}
+
+.sigma-body {
+  font-size: 2.2em;
+  font-weight: bold;
+  color: #2563eb;
+}
+
+.sigma-current {
+  grid-column: 1 / -1;
+  margin-top: 0.6em;
+  text-align: center;
+  font-size: 0.95em;
+}
+
+.sigma-code {
+  margin: 0;
+  padding: 0.6em 0.8em;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-family: var(--mono-font);
+  font-size: 0.9em;
+  line-height: 1.7;
+  color: #1f2933;
+  background: #f3f4f6;
+}
+
+.sigma-code div {
+  padding: 0 0.4em;
+  border-radius: 4px;
+  white-space: pre;
+}
+
+.sigma-code .sigma-active {
+  background: #fef3c7;
+  outline: 1px solid #d97706;
+}
+
+.sigma-trace {
+  grid-column: 1 / -1;
+  min-height: 1.6em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--mono-font);
+  font-size: 0.9em;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
