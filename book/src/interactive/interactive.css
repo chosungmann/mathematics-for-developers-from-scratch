@@ -111,3 +111,74 @@
   max-width: min(100%, 36em);
   height: auto;
 }
+
+/* 움직이는 그림. 그림 자체는 흰 배경이고, 조작부는 테마를 따른다. */
+
+.interactive-figure {
+  background: #ffffff;
+}
+
+.interactive-figure-plane {
+  display: block;
+  width: 100%;
+  max-width: 40em;
+  height: auto;
+  margin: 0 auto;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.interactive-figure-handle {
+  cursor: grab;
+  /* 점을 끄는 동안 페이지가 함께 스크롤되지 않게 한다. */
+  touch-action: none;
+  outline: none;
+}
+
+.interactive-figure-handle.interactive-figure-dragging {
+  cursor: grabbing;
+}
+
+.interactive-figure-handle:focus-visible circle:last-child {
+  stroke: #1f2933;
+  stroke-width: 3;
+}
+
+.interactive-figure-readout {
+  padding: 0.4em 1em;
+  text-align: center;
+  font-family: var(--mono-font);
+  font-size: 1em;
+  color: #1f2933;
+  background: #ffffff;
+}
+
+.interactive-figure-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em 1.5em;
+  padding: 0.7em 1em;
+  border-top: 1px solid var(--table-border-color);
+  color: var(--fg);
+  background: var(--table-header-bg);
+}
+
+.interactive-figure-slider {
+  display: flex;
+  flex: 1 1 14em;
+  align-items: center;
+  gap: 0.6em;
+  font-size: 0.9em;
+}
+
+.interactive-figure-slider input {
+  flex: 1;
+  min-width: 6em;
+  accent-color: var(--links);
+}
+
+.interactive-figure-slider output {
+  min-width: 3em;
+  text-align: right;
+  font-family: var(--mono-font);
+}
