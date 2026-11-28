@@ -254,13 +254,14 @@ export function createPlane(container, { xRange, yRange, aspectRatio = 1.5 }) {
     return point;
   };
 
-  plane.addLabel = function ({ x, y, text, color = COLORS.ink }) {
-    const element = svgElement("text", { "font-size": 14, fill: color });
+  // 글자를 놓는다. anchor가 "start"면 점의 오른쪽 위에, "end"면 왼쪽 위에 놓인다.
+  plane.addLabel = function ({ x, y, text, color = COLORS.ink, anchor = "start" }) {
+    const element = svgElement("text", { "font-size": 15, fill: color, "text-anchor": anchor });
     pointLayer.append(element);
     const label = {
       set(newText, newX = x, newY = y) {
         const [screenX, screenY] = plane.toScreen(newX, newY);
-        element.setAttribute("x", screenX + 10);
+        element.setAttribute("x", screenX + (anchor === "end" ? -4 : 10));
         element.setAttribute("y", screenY - 10);
         element.textContent = newText;
       },
@@ -331,4 +332,100 @@ export function createReadout(container) {
       element.textContent = text;
     },
   };
+}
+
+// 동그라미(값이 든 칸)와 화살표로 이루어진 그림. 신경망이나 계산 그래프를 그린다.
+// 좌표는 viewBox 단위이고, 폭은 컨테이너에 맞춰 줄어든다.
+export function createDiagram(container, { width, height }) {
+  const svg = svgElement("svg", {
+    viewBox: `0 0 ${width} ${height}`,
+    class: "interactive-figure-plane",
+    role: "img",
+  });
+  svg.style.fontFamily = FONT_FAMILY;
+  svg.append(svgElement("rect", { width, height, fill: "#ffffff" }));
+  const definitions = svgElement("defs");
+  const marker = svgElement("marker", {
+    id: "interactive-figure-arrow",
+    viewBox: "0 0 10 10",
+    refX: 9,
+    refY: 5,
+    markerWidth: 7,
+    markerHeight: 7,
+    orient: "auto",
+  });
+  marker.append(svgElement("path", { d: "M0,0 L10,5 L0,10 z", fill: COLORS.muted }));
+  definitions.append(marker);
+  const edgeLayer = svgElement("g");
+  const nodeLayer = svgElement("g");
+  svg.append(definitions, edgeLayer, nodeLayer);
+  container.append(svg);
+
+  function addText(layer, x, y, content, attributes = {}) {
+    const element = svgElement("text", { x, y, "text-anchor": "middle", "font-size": 15, fill: COLORS.ink, ...attributes });
+    element.textContent = content;
+    layer.append(element);
+    return element;
+  }
+
+  return {
+    svg,
+    // 값이 든 동그라미. name은 아래에, 값은 안에 보인다.
+    addNode({ x, y, radius = 30, name = "", color = COLORS.blue, fill = "#dbeafe" }) {
+      nodeLayer.append(svgElement("circle", { cx: x, cy: y, r: radius, fill, stroke: color, "stroke-width": 2 }));
+      const value = addText(nodeLayer, x, y + 6, "", { "font-size": 17, "font-weight": "bold" });
+      if (name !== "") {
+        addText(nodeLayer, x, y + radius + 20, name, { fill: COLORS.muted, "font-size": 14 });
+      }
+      return {
+        x,
+        y,
+        radius,
+        set(text) {
+          value.textContent = text;
+        },
+      };
+    },
+    // 두 동그라미를 잇는 화살표. label은 선의 출발점 쪽에 놓인다.
+    addEdge(from, to, { label = "", labelPosition = 0.3, labelOffset = -10 } = {}) {
+      const distance = Math.hypot(to.x - from.x, to.y - from.y);
+      const unitX = (to.x - from.x) / distance;
+      const unitY = (to.y - from.y) / distance;
+      const startX = from.x + unitX * (from.radius + 2);
+      const startY = from.y + unitY * (from.radius + 2);
+      const endX = to.x - unitX * (to.radius + 4);
+      const endY = to.y - unitY * (to.radius + 4);
+      edgeLayer.append(
+        svgElement("line", {
+          x1: startX,
+          y1: startY,
+          x2: endX,
+          y2: endY,
+          stroke: COLORS.muted,
+          "stroke-width": 1.5,
+          "marker-end": "url(#interactive-figure-arrow)",
+        }),
+      );
+      const text = addText(
+        edgeLayer,
+        startX + (endX - startX) * labelPosition,
+        startY + (endY - startY) * labelPosition + labelOffset,
+        label,
+        { fill: COLORS.blue, "font-weight": "bold" },
+      );
+      return {
+        set(newLabel) {
+          text.textContent = newLabel;
+        },
+      };
+    },
+    addText(x, y, content, attributes) {
+      return addText(nodeLayer, x, y, content, attributes);
+    },
+  };
+}
+
+// 숫자를 그림에 쓸 글자로 바꾼다. 빼기 기호는 폭이 맞는 '−'를 쓴다.
+export function formatNumber(value, decimals = 1) {
+  return value.toFixed(decimals).replace("-", "−");
 }
