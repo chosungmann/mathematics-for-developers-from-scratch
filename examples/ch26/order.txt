@@ -1,0 +1,8 @@
+coin_likelihood.py
+plot_likelihood.py
+log_likelihood.py
+binary_cross_entropy.py
+cross_entropy.py
+fit_normal.py
+mse_from_likelihood.py
+gradient_of_cross_entropy.py

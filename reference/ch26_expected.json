@@ -1,0 +1,12 @@
+{
+  "torch_version": "2.15.0",
+  "binary_cross_entropy": 0.1524737299203797,
+  "nll_loss_of_log_probabilities": 0.594597099859626,
+  "cross_entropy_from_scores": 0.41703001627783354,
+  "gradient_of_cross_entropy": [
+    -0.3409988611140321,
+    0.2424329707047139,
+    0.0985658904093182
+  ],
+  "gaussian_nll": 3.380421427529236
+}

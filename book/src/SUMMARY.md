@@ -39,7 +39,7 @@
 - [확률의 기초](part4/ch23_probability_basics.md)
 - [확률변수와 분포](part4/ch24_random_variables_and_distributions.md)
 - [데이터를 요약하는 통계](part4/ch25_summarizing_data.md)
-- [최대가능도 추정]()
+- [최대가능도 추정](part4/ch26_maximum_likelihood.md)
 - [정보 이론]()
 
 # 5부. 신경망 조립하기
