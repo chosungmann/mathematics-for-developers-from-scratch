@@ -4,12 +4,13 @@
 
 ## 다음에 할 일
 
-**25장 "데이터를 요약하는 통계"를 씁니다**(제안서 6절). 4부의 셋째 장입니다.
+**26장 "최대가능도 추정"을 씁니다**(제안서 6절). 4부의 넷째 장입니다.
 
-25장은 평균, 분산, 표준화, 공분산과 상관입니다. 움직이는 그림은 점 구름을
-끌어 상관계수를 바꾸는 것입니다. 24장이 분포의 기댓값과 분산, "옮기고
-늘리기"(E[aX + b], Var[aX + b]), 표본이라는 말을 다뤘습니다. 25장은 분포가
-아니라 손에 든 데이터에서 같은 것을 구합니다.
+26장은 가능도, 그리고 MSE와 교차 엔트로피가 어디서 나오는지입니다. 움직이는
+그림은 분포를 움직여 데이터에 맞추는 것입니다. 4부의 마일스톤이 이 장에
+걸려 있습니다(제안서 9절: 교차 엔트로피를 최대가능도에서 유도하고 코드로
+확인). 23장이 가능도라는 이름과 "독립이면 곱한다, 로그를 씌우면 합"을,
+24장이 베르누이·범주형·정규분포의 식을 다뤘습니다.
 
 저자는 묻지 말고 처음부터 끝까지 계획대로 진행하라고 했습니다(2026-11-28).
 장을 끝낼 때마다 커밋하고 푸시한 뒤 다음 장으로 넘어갑니다.
@@ -43,6 +44,7 @@
 | 22. 역전파 완전 해부 | 2026-11-28 | `by_hand`, `value_class`, `use_value`, `accumulate`, `train_xor`, `plot_xor_loss` | `ch22_graph`, `ch22_neuron` | 계산 그래프를 손으로 거꾸로 따라간 뒤 자동 미분 클래스 `Value`를 만들어 0장의 XOR 신경망을 학습. `Value`의 그래디언트는 PyTorch 2.15.0의 값과 대조(`reference/ch22_expected.json`) |
 | 23. 확률의 기초 | 2026-11-28 | `dice_frequency`, `two_dice`, `conditional`, `independence`, `bayes_by_counting`, `bayes_rule`, `plot_posterior`, `simulate_screening`, `sentence_probability` | `ch23_frequency`, `ch23_area` | 확률을 넓이로 설명. 조건부 확률은 "세계를 좁힌다". 베이즈 정리는 만 명을 세어 본 뒤 식으로. 표기는 P(A, B)와 P(A \| B). 사전·사후 확률과 가능도라는 이름을 소개(26장의 준비) |
 | 24. 확률변수와 분포 | 2026-11-28 | `expectation`, `sample_mean`, `bernoulli`, `categorical`, `normal_density`, `plot_normal_samples`, `shift_and_scale`, `plot_average_of_dice` | `ch24_balance`, `ch24_normal` | 확률변수를 "부를 때마다 다른 값을 돌려주는 함수", 분포를 그 명세서로 설명. 기댓값은 무게중심. 정규분포의 68-95-99.7은 수치 적분으로 확인하고 `math.erf`와 대조. μ + σz, 평균의 표준편차 σ/√n, 중심 극한 정리는 주사위 합의 정확한 분포(`np.convolve`)로 보임 |
+| 25. 데이터를 요약하는 통계 | 2026-11-28 | `mean_and_median`, `variance_by_hand`, `sample_variance`, `standardize`, `covariance`, `plot_correlation`, `covariance_matrix`, `standardize_for_descent` | `ch25_outlier`, `ch25_correlation` | 책은 분산을 N으로 나누기로 하고, N − 1(PyTorch의 기본값, `reference/ch25_expected.json`)은 시뮬레이션으로 까닭을 보임. 공분산은 평균까지 그린 사각형의 넓이. 상관계수가 가운데를 맞춘 벡터의 코사인 유사도임을 8장과 연결. 표준화가 손실의 골짜기를 둥글게 한다는 것을 경사 하강법으로 확인 |
 
 ## 저자가 확인할 것
 
@@ -139,6 +141,9 @@
 - 막대그래프처럼 세로축이 막대를 가르면 안 되는 정적인 그림은 `plane.axes`
   대신 바닥 선만 그립니다(`scripts/figures/ch24.py`의 `baseline`).
 - `figure.js`의 `COLORS`에 `red`를 더했습니다(정적인 그림의 `RED`와 같은 색).
+- 값을 한 줄에 늘어놓는 그림은 `createPlane`에 `numberLine: true`를 줍니다.
+  세로축과 가로 격자를 그리지 않습니다(`ch25_outlier`).
+- 책의 분산과 표준편차는 따로 말하지 않으면 N으로 나눕니다(NumPy의 기본값).
 
 ## 뼈대에서 정한 것 (2026-11-28)
 

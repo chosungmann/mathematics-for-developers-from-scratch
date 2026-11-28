@@ -1,0 +1,8 @@
+mean_and_median.py
+variance_by_hand.py
+sample_variance.py
+standardize.py
+covariance.py
+plot_correlation.py
+covariance_matrix.py
+standardize_for_descent.py

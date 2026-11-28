@@ -54,7 +54,8 @@ function formatTick(value, step) {
 
 // 흰 배경의 좌표 평면을 만든다. 폭은 컨테이너에 맞춰 줄어든다.
 // equalScale이 참이면 가로와 세로의 한 칸 길이를 같게 맞춘다(원이 원으로 보인다).
-export function createPlane(container, { xRange, yRange, aspectRatio = 1.5, equalScale = false }) {
+// numberLine이 참이면 세로축과 가로 격자를 그리지 않는다. 값을 한 줄에 늘어놓는 그림에 쓴다.
+export function createPlane(container, { xRange, yRange, aspectRatio = 1.5, equalScale = false, numberLine = false }) {
   const [xMinimum, xMaximum] = xRange;
   const [yMinimum, yMaximum] = yRange;
   const viewHeight = equalScale
@@ -127,7 +128,7 @@ export function createPlane(container, { xRange, yRange, aspectRatio = 1.5, equa
       svg.append(label);
     }
   }
-  for (let y = Math.ceil(yMinimum / yStep) * yStep; y <= yMaximum + 1e-9; y += yStep) {
+  for (let y = Math.ceil(yMinimum / yStep) * yStep; !numberLine && y <= yMaximum + 1e-9; y += yStep) {
     svg.append(line(xMinimum, y, xMaximum, y, { stroke: COLORS.grid, "stroke-width": 1 }));
     if (Math.abs(y) > 1e-9) {
       const [screenX, screenY] = plane.toScreen(axisX, y);
@@ -147,7 +148,9 @@ export function createPlane(container, { xRange, yRange, aspectRatio = 1.5, equa
     }
   }
   svg.append(line(xMinimum, axisY, xMaximum, axisY, { stroke: COLORS.ink, "stroke-width": 1.5 }));
-  svg.append(line(axisX, yMinimum, axisX, yMaximum, { stroke: COLORS.ink, "stroke-width": 1.5 }));
+  if (!numberLine) {
+    svg.append(line(axisX, yMinimum, axisX, yMaximum, { stroke: COLORS.ink, "stroke-width": 1.5 }));
+  }
 
   // 곡선이 좌표 평면 밖으로 삐져나가지 않게 잘라 낸다.
   const clipIdentifier = "interactive-figure-clip-" + Math.random().toString(36).slice(2);
