@@ -1,0 +1,6 @@
+minibatch_gradient.py
+noise_shrinks.py
+sgd_loop.py
+momentum_by_hand.py
+optimizers.py
+adam_first_step.py

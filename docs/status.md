@@ -4,11 +4,11 @@
 
 ## 다음에 할 일
 
-**20장 "SGD, 모멘텀, Adam"을 씁니다**(제안서 6절).
+**21장 "벡터와 행렬의 미분"을 씁니다**(제안서 6절).
 
-20장의 움직이는 그림은 "같은 지형에서 최적화 방법들 경주"입니다. 19장의 지형들
-(`ch19_terrains.js`)과 지나온 길을 그리는 `plane.addPath`를 이어서 씁니다. 19장에서 길쭉한
-골짜기에서 지그재그로 느려지는 것을 보였으니, 20장은 그것을 푸는 이야기로 시작합니다.
+21장은 22장(역전파)의 준비입니다. 층 z = Wx + b에서 손실의 그래디언트가 W, b, x로 어떻게
+전해지는지(dL/dW는 바깥곱, dL/dx는 W의 전치를 곱한 것)를 모양 규칙으로 납득시키고 수치
+미분으로 확인합니다. 야코비안은 감각만 다룹니다.
 
 저자는 묻지 말고 처음부터 끝까지 계획대로 진행하라고 했습니다(2026-11-28).
 장을 끝낼 때마다 커밋하고 푸시한 뒤 다음 장으로 넘어갑니다.
@@ -37,6 +37,7 @@
 | 17. 적분 | 2026-11-28 | `riemann_sum`, `plot_bars`, `integrate`, `fundamental_theorem`, `bell_curve`, `sampling_average` | `ch17_riemann`, `ch17_accumulate` | 적분하는 기술은 다루지 않고 뜻만. 넓이가 확률이라는 것과 종 모양 곡선의 68%, 95%를 수치 적분으로 보임(24장의 준비). 뽑아서 평균 내는 것이 적분을 대신한다는 것으로 미니배치를 예고 |
 | 18. 편미분과 그래디언트 | 2026-11-28 | `partial_derivatives`, `mixed_terms`, `gradient`, `step_downhill`, `two_paths`, `line_fit_gradient` | `ch18_slice`, `ch18_gradient` | 그래디언트가 가장 가파른 방향인 까닭을 8장의 내적으로 설명. 여러 길의 기울기는 더한다는 규칙을 소개(22장의 준비). 직선 맞추기의 손실 지형과 그래디언트 |
 | 19. 손실 함수와 경사 하강법 | 2026-11-28 | `training_loop`, `plot_loss_curve`, `learning_rates`, `divergence`, `local_minimum`, `saddle` | `ch19_learning_rate`, `ch19_descent` | 직선 맞추기를 끝까지 학습. 포물선에서 걸음마다 (1 − 2η)배가 된다는 것으로 학습률을 분석. 발산이 inf를 거쳐 nan이 되는 것을 실행 칸으로 보임. PyTorch 학습 코드와의 대응(실행 칸 아님) |
+| 20. SGD, 모멘텀, Adam | 2026-11-28 | `minibatch_gradient`, `noise_shrinks`, `sgd_loop`, `momentum_by_hand`, `optimizers`, `adam_first_step` | `ch20_minibatch`, `ch20_race` | 세 방법의 비교는 각 방법에 가장 잘 맞는 학습률을 미리 찾아서 정직하게 제시(경사 하강법 112걸음, 모멘텀 61, Adam 66). Adam의 장점을 "가장 빠름"이 아니라 "학습률에 덜 민감함"으로 설명. 모멘텀은 PyTorch와 같은 식(v ← βv + g) |
 
 ## 저자가 확인할 것
 
@@ -105,6 +106,12 @@
   가져옵니다(`ch18_surfaces.js`).
 - 파이썬에서 `x ** 2`는 넘치면 `OverflowError`를 내지만 `x * x`는 `inf`를
   돌려줍니다. 넘치는 것을 보이는 예제에서는 곱셈으로 씁니다.
+- 방법이나 설정을 비교하는 예제는 숫자를 먼저 실험해서, 한쪽에만 유리하지 않은
+  설정을 고르고 본문에 그 설정을 밝힙니다.
+- 그림에서 무작위가 필요하면 씨앗이 고정된 난수 생성기를 그림 안에 둡니다
+  (`ch20_minibatch`의 `createRandom`).
+- `mdbook serve`가 떠 있는 동안 `mdbook build`를 따로 돌리면, 두 빌드가 겹쳐서
+  결과 파일이 잠깐 없을 수 있습니다. 다시 실행하면 됩니다.
 - 신경망과 계산 그래프 같은 그림은 `figure.js`의 `createDiagram`으로
   그립니다.
 

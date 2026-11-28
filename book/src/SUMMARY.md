@@ -30,7 +30,7 @@
 - [적분](part3/ch17_integration.md)
 - [편미분과 그래디언트](part3/ch18_partial_derivatives_and_gradients.md)
 - [손실 함수와 경사 하강법](part3/ch19_loss_and_gradient_descent.md)
-- [SGD, 모멘텀, Adam]()
+- [SGD, 모멘텀, Adam](part3/ch20_sgd_momentum_adam.md)
 - [벡터와 행렬의 미분]()
 - [역전파 완전 해부]()
 
