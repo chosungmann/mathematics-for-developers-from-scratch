@@ -1,0 +1,2 @@
+곱할 수 없다: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (size 3 is different from 2)
+W의 모양: (3, 2)  벡터의 모양: (3,)

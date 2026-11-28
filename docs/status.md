@@ -4,7 +4,7 @@
 
 ## 다음에 할 일
 
-**9장 "행렬"을 씁니다**(제안서 6절).
+**10장 "행렬은 공간을 변형하는 함수다"를 씁니다**(제안서 6절).
 
 저자는 묻지 말고 처음부터 끝까지 계획대로 진행하라고 했습니다(2026-11-28).
 장을 끝낼 때마다 커밋하고 푸시한 뒤 다음 장으로 넘어갑니다.
@@ -22,6 +22,7 @@
 | 6. 딥러닝의 단골 함수 | 2026-11-28 | `sigmoid`, `plot_activations`, `saturation`, `softmax`, `softmax_stable` | `ch06_activations`, `ch06_softmax` | 수치 미분으로 포화를 보임(14장의 예고). GELU는 자바스크립트에 erf가 없어 근사식으로 그리고, 테스트가 `math.erf`와 대조 |
 | 7. 벡터 | 2026-11-28 | `array_basics`, `add_and_scale`, `norm`, `image_as_vector`, `update_step` | `ch07_addition`, `ch07_scale` | NumPy 배열을 정식으로 소개. 경사 하강법의 한 걸음을 벡터 연산으로 미리 보임 |
 | 8. 내적 | 2026-11-28 | `dot_product`, `geometric`, `cosine_similarity`, `word_vectors`, `projection`, `pattern_detector` | `ch08_dot`, `ch08_projection` | 두 정의가 같다는 것은 증명하지 않고 한 경우로 납득시킨 뒤 난수 200쌍으로 테스트. 단어 벡터는 손으로 지어낸 것임을 본문에 밝힘 |
+| 9. 행렬 | 2026-11-28 | `matrix_basics`, `matrix_vector`, `shape_error`, `column_view`, `network_layer`, `embedding_lookup` | `ch09_matrix_vector` | 행의 눈과 열의 눈을 모두 소개(열의 눈은 10장의 준비). 0장의 신경망을 행렬로 다시 계산 |
 
 ## 저자가 확인할 것
 
@@ -63,6 +64,7 @@
   문서로 올려 보내지 않게 막았습니다. 장을 확인할 때 점에 초점을 두고
   화살표 키를 눌러 값이 바뀌고 페이지가 그대로인지 봅니다.
 - SVG 그림의 글자에 `<`나 `>`를 쓸 때는 `&lt;`, `&gt;`로 적습니다.
+- `order.txt`의 순서는 본문에 실행 칸이 나오는 순서와 같게 둡니다.
 - 신경망과 계산 그래프 같은 그림은 `figure.js`의 `createDiagram`으로
   그립니다.
 

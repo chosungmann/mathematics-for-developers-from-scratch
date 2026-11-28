@@ -16,7 +16,7 @@
 
 - [벡터](part2/ch07_vectors.md)
 - [내적](part2/ch08_dot_product.md)
-- [행렬]()
+- [행렬](part2/ch09_matrices.md)
 - [행렬은 공간을 변형하는 함수다]()
 - [행렬곱, 전치, 단위행렬]()
 - [신경망의 한 층]()
