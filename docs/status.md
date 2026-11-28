@@ -4,7 +4,7 @@
 
 ## 다음에 할 일
 
-**10장 "행렬은 공간을 변형하는 함수다"를 씁니다**(제안서 6절).
+**11장 "행렬곱, 전치, 단위행렬"을 씁니다**(제안서 6절).
 
 저자는 묻지 말고 처음부터 끝까지 계획대로 진행하라고 했습니다(2026-11-28).
 장을 끝낼 때마다 커밋하고 푸시한 뒤 다음 장으로 넘어갑니다.
@@ -23,6 +23,7 @@
 | 7. 벡터 | 2026-11-28 | `array_basics`, `add_and_scale`, `norm`, `image_as_vector`, `update_step` | `ch07_addition`, `ch07_scale` | NumPy 배열을 정식으로 소개. 경사 하강법의 한 걸음을 벡터 연산으로 미리 보임 |
 | 8. 내적 | 2026-11-28 | `dot_product`, `geometric`, `cosine_similarity`, `word_vectors`, `projection`, `pattern_detector` | `ch08_dot`, `ch08_projection` | 두 정의가 같다는 것은 증명하지 않고 한 경우로 납득시킨 뒤 난수 200쌍으로 테스트. 단어 벡터는 손으로 지어낸 것임을 본문에 밝힘 |
 | 9. 행렬 | 2026-11-28 | `matrix_basics`, `matrix_vector`, `shape_error`, `column_view`, `network_layer`, `embedding_lookup` | `ch09_matrix_vector` | 행의 눈과 열의 눈을 모두 소개(열의 눈은 10장의 준비). 0장의 신경망을 행렬로 다시 계산 |
+| 10. 행렬은 공간을 변형하는 함수다 | 2026-11-28 | `basis_vectors`, `gallery`, `rotation`, `plot_shear`, `collapse`, `layer_as_transformation` | `ch10_transform` | XOR의 네 점이 가운데 층에서 곱하기·더하기·접기로 옮겨지는 과정을 그림으로 보임. 행렬식은 이름과 "넓이가 몇 배"라는 뜻만 소개(자세한 것은 다음 판) |
 
 ## 저자가 확인할 것
 

@@ -332,6 +332,31 @@ export function createPlane(container, { xRange, yRange, aspectRatio = 1.5, equa
     };
   };
 
+  // 다각형. set에 수학 좌표의 꼭짓점 목록을 준다.
+  plane.addPolygon = function ({ color = COLORS.orange, fill = "#fef3c7", opacity = 0.85 } = {}) {
+    const element = svgElement("polygon", {
+      fill,
+      stroke: color,
+      "stroke-width": 1.5,
+      "fill-opacity": opacity,
+      "stroke-linejoin": "round",
+    });
+    curveLayer.append(element);
+    return {
+      set(points) {
+        element.setAttribute(
+          "points",
+          points
+            .map(([x, y]) => {
+              const [screenX, screenY] = plane.toScreen(x, y);
+              return `${screenX.toFixed(2)},${screenY.toFixed(2)}`;
+            })
+            .join(" "),
+        );
+      },
+    };
+  };
+
   // 두 점을 잇는 선분. 값이 바뀌면 set으로 옮긴다.
   plane.addSegment = function ({ color = COLORS.muted, dashed = false, width = 2 } = {}) {
     const element = svgElement("line", { stroke: color, "stroke-width": width });
