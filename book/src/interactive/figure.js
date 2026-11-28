@@ -613,6 +613,9 @@ export function createDiagram(container, { width, height }) {
     addNode({ x, y, radius = 30, name = "", color = COLORS.blue, fill = "#dbeafe" }) {
       nodeLayer.append(svgElement("circle", { cx: x, cy: y, r: radius, fill, stroke: color, "stroke-width": 2 }));
       const value = addText(nodeLayer, x, y + 6, "", { "font-size": 17, "font-weight": "bold" });
+      // 값 아래에 작게 적는 둘째 줄. 그래디언트를 보일 때 쓴다.
+      const note = addText(nodeLayer, x, y + 20, "", { "font-size": 13, "font-weight": "bold", fill: COLORS.green });
+      const circle = nodeLayer.querySelector("circle:last-of-type");
       if (name !== "") {
         addText(nodeLayer, x, y + radius + 20, name, { fill: COLORS.muted, "font-size": 14 });
       }
@@ -622,6 +625,14 @@ export function createDiagram(container, { width, height }) {
         radius,
         set(text) {
           value.textContent = text;
+        },
+        setNote(text) {
+          note.textContent = text;
+          // 둘째 줄이 있으면 값을 조금 올려 두 줄이 동그라미 안에 들어가게 한다.
+          value.setAttribute("y", text === "" ? y + 6 : y - 2);
+        },
+        setHighlighted(highlighted) {
+          circle.setAttribute("stroke-width", highlighted ? 4.5 : 2);
         },
       };
     },

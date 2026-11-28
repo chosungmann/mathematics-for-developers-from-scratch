@@ -1,0 +1,5 @@
+# 정답을 만드는 스크립트가 쓰는 파이썬 패키지.
+# 본문의 예제와 테스트는 이 패키지들 없이 돈다. 정답 파일은 저장소에 들어 있다.
+# 설치: pip install -r reference/requirements.txt
+numpy==2.4.6
+torch==2.15.0
