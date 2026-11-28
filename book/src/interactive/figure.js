@@ -270,6 +270,25 @@ export function createPlane(container, { xRange, yRange, aspectRatio = 1.5 }) {
     return label;
   };
 
+  // 두 점을 잇는 선분. 값이 바뀌면 set으로 옮긴다.
+  plane.addSegment = function ({ color = COLORS.muted, dashed = false, width = 2 } = {}) {
+    const element = svgElement("line", { stroke: color, "stroke-width": width });
+    if (dashed) {
+      element.setAttribute("stroke-dasharray", "6 5");
+    }
+    curveLayer.append(element);
+    return {
+      set(x1, y1, x2, y2) {
+        const [screenX1, screenY1] = plane.toScreen(x1, y1);
+        const [screenX2, screenY2] = plane.toScreen(x2, y2);
+        element.setAttribute("x1", screenX1.toFixed(2));
+        element.setAttribute("y1", clamp(screenY1, -1e4, 1e4).toFixed(2));
+        element.setAttribute("x2", screenX2.toFixed(2));
+        element.setAttribute("y2", clamp(screenY2, -1e4, 1e4).toFixed(2));
+      },
+    };
+  };
+
   return plane;
 }
 

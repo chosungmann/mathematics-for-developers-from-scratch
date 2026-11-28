@@ -134,7 +134,8 @@ class Plane:
         x2, y2 = self.point(axis_x, y_maximum)
         parts.append(line(x1, y1, x2, y2, INK, 1.5))
         if x_label:
-            parts.append(text(self.left + self.width, y1 + 34, x_label, MUTED, 13, anchor="end"))
+            _, label_y = self.point(0, axis_y)
+            parts.append(text(self.left + self.width + 10, label_y + 5, x_label, MUTED, 13, anchor="start"))
         if y_label:
             parts.append(text(self.left, self.top - 10, y_label, MUTED, 13, anchor="start"))
         return parts
@@ -145,7 +146,13 @@ class Plane:
         for index in range(samples + 1):
             x = x_minimum + (x_maximum - x_minimum) * index / samples
             points.append(self.point(x, function(x)))
-        return polyline(points, stroke, width)
+        # 곡선이 좌표 평면 밖으로 나가지 않게 잘라 낸다.
+        identifier = f"clip-{int(self.left)}-{int(self.top)}-{int(self.width)}-{int(self.height)}"
+        return (
+            f"<clipPath id='{identifier}'><rect x='{self.left}' y='{self.top}' "
+            f"width='{self.width}' height='{self.height}'/></clipPath>"
+            f"<g clip-path='url(#{identifier})'>{polyline(points, stroke, width)}</g>"
+        )
 
     def dot(self, x, y, fill=ORANGE, radius=6):
         screen_x, screen_y = self.point(x, y)
