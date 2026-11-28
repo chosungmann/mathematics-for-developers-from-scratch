@@ -45,7 +45,7 @@
 # 5부. 신경망 조립하기
 
 - [손글씨 숫자 분류기](part5/ch28_digit_classifier.md)
-- [초기화와 정규화 층]()
+- [초기화와 정규화 층](part5/ch29_initialization_and_normalization.md)
 
 # 6부. 실무의 수학
 

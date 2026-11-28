@@ -19,3 +19,19 @@ def test_every_example_is_listed_in_order():
         listed = set((chapter / "order.txt").read_text(encoding="utf-8").split())
         present = {path.name for path in chapter.glob("*.py") if not path.name.startswith("test_")}
         assert listed == present, chapter.name
+
+
+def test_order_matches_the_run_cells_in_the_manuscript():
+    # 브라우저는 실행 칸을 본문에 나오는 순서대로 실행하고, 출력 생성기는 order.txt의
+    # 순서대로 실행한다. 둘이 다르면 저장된 출력이 독자가 보는 것과 달라질 수 있다.
+    import re
+
+    book = EXAMPLES.parent / "book" / "src"
+    for chapter in sorted(EXAMPLES.glob("ch*")):
+        pattern = re.compile(r"examples/%s/(\w+\.py)" % chapter.name)
+        pages = [page for page in book.rglob("*.md") if pattern.search(page.read_text(encoding="utf-8"))]
+        pages = [page for page in pages if page.name != "d_solutions.md"]
+        assert len(pages) == 1, (chapter.name, pages)
+        included = pattern.findall(pages[0].read_text(encoding="utf-8"))
+        listed = (chapter / "order.txt").read_text(encoding="utf-8").split()
+        assert included == listed, chapter.name

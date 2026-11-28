@@ -1,0 +1,8 @@
+symmetry.py
+deep_forward.py
+plot_depth.py
+variance_rule.py
+deep_backward.py
+train_deep.py
+normalization.py
+normalized_depth.py
