@@ -4,7 +4,10 @@
 
 ## 다음에 할 일
 
-**13장 "텐서와 브로드캐스팅"을 씁니다**(제안서 6절). 2부의 마지막 장입니다.
+**14장 "변화율과 기울기"를 씁니다**(제안서 6절). 3부의 첫 장입니다. 2부(7~13장)는 끝났습니다.
+
+3부는 책에서 가장 긴 부이고(14~22장), 저자가 가장 어려워하는 미적분입니다. 6장에서 수치 미분으로
+기울기를 잰 적이 있고(`slope` 함수), 0장과 3장에서 오차의 골짜기를 봤습니다. 거기서 출발합니다.
 
 저자는 묻지 말고 처음부터 끝까지 계획대로 진행하라고 했습니다(2026-11-28).
 장을 끝낼 때마다 커밋하고 푸시한 뒤 다음 장으로 넘어갑니다.
@@ -26,6 +29,7 @@
 | 10. 행렬은 공간을 변형하는 함수다 | 2026-11-28 | `basis_vectors`, `gallery`, `rotation`, `plot_shear`, `collapse`, `layer_as_transformation` | `ch10_transform` | XOR의 네 점이 가운데 층에서 곱하기·더하기·접기로 옮겨지는 과정을 그림으로 보임. 행렬식은 이름과 "넓이가 몇 배"라는 뜻만 소개(자세한 것은 다음 판) |
 | 11. 행렬곱, 전치, 단위행렬 | 2026-11-28 | `product`, `composition`, `shapes`, `identity`, `transpose`, `layers_collapse`, `pairwise` | `ch11_order`, `ch11_entries` | 역행렬은 뜻과 `np.linalg.inv`의 이름만. 되돌리는 행렬은 손으로 적어 출력이 플랫폼에 따라 달라지지 않게 함. E @ E.T로 어텐션의 QKᵀ를 예고 |
 | 12. 신경망의 한 층 | 2026-11-28 | `neuron`, `layer`, `batch`, `linear_class`, `parameter_count`, `xor_batch` | `ch12_boundary`, `ch12_shapes` | `Linear` 클래스를 PyTorch와 같은 관례(가중치 모양이 출력 × 입력, `X @ W.T + b`)로 만듦. 28장이 이 클래스에서 출발 |
+| 13. 텐서와 브로드캐스팅 | 2026-11-28 | `tensors`, `axis`, `reshape`, `broadcasting`, `pitfall`, `elementwise`, `center` | `ch13_broadcast` | "차원"의 두 뜻을 정리하고 책에서는 "축이 몇 개"로 쓰기로 함. (N, 1) − (N,) 실수를 실행 칸으로 보임. 그림의 규칙은 난수 2000쌍으로 NumPy와 대조 |
 
 ## 저자가 확인할 것
 
@@ -73,6 +77,7 @@
   `-0.`이 달라질 수 있습니다. 손으로 적은 값을 쓰거나 반올림해서 찍습니다.
 - 변형한 격자를 그리는 정적인 그림은 `common.py`의 `transformed_panel`을 씁니다.
 - 선택 목록이 필요한 그림은 `figure.js`의 `createSelect`를 씁니다.
+- 글자를 입력받는 그림은 `figure.js`의 `createTextInput`을 씁니다.
 - 신경망과 계산 그래프 같은 그림은 `figure.js`의 `createDiagram`으로
   그립니다.
 

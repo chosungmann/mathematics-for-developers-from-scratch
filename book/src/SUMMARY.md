@@ -20,7 +20,7 @@
 - [행렬은 공간을 변형하는 함수다](part2/ch10_linear_transformations.md)
 - [행렬곱, 전치, 단위행렬](part2/ch11_matrix_multiplication.md)
 - [신경망의 한 층](part2/ch12_one_layer.md)
-- [텐서와 브로드캐스팅]()
+- [텐서와 브로드캐스팅](part2/ch13_tensors_and_broadcasting.md)
 
 # 3부. 미적분
 

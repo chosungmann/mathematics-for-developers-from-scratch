@@ -612,3 +612,83 @@
   font-size: 0.9em;
   color: #6b7280;
 }
+
+.interactive-figure-text {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  font-size: 0.9em;
+}
+
+.interactive-figure-text input {
+  width: 9em;
+  padding: 0.25em 0.5em;
+  border: 1px solid var(--table-border-color);
+  border-radius: 6px;
+  font-family: var(--mono-font);
+  font-size: 1em;
+  color: var(--fg);
+  background: var(--bg);
+}
+
+/* 13장: 브로드캐스팅 표 */
+
+.broadcast-table {
+  display: grid;
+  justify-content: center;
+  gap: 6px 8px;
+  align-items: center;
+}
+
+.broadcast-cell {
+  padding: 0.3em 0.5em;
+  border: 1.5px solid #6b7280;
+  border-radius: 5px;
+  text-align: center;
+  font-family: var(--mono-font);
+}
+
+.broadcast-cell.broadcast-name {
+  border: 0;
+  text-align: right;
+  font-family: inherit;
+  font-weight: bold;
+}
+
+.broadcast-cell.broadcast-missing {
+  border-style: dashed;
+  color: #9ca3af;
+}
+
+.broadcast-cell.broadcast-note {
+  border: 0;
+  font-family: inherit;
+  font-size: 0.8em;
+  color: #6b7280;
+}
+
+.broadcast-cell.broadcast-result {
+  border-color: #2563eb;
+  font-weight: bold;
+  background: #dbeafe;
+}
+
+.broadcast-cell.broadcast-problem {
+  border-color: #dc2626;
+  font-family: inherit;
+  font-size: 0.85em;
+  font-weight: bold;
+  color: #dc2626;
+  background: #fee2e2;
+}
+
+.broadcast-verdict {
+  margin-top: 0.9em;
+  text-align: center;
+  font-family: var(--mono-font);
+}
+
+.broadcast-verdict.broadcast-problem {
+  font-family: inherit;
+  color: #dc2626;
+}

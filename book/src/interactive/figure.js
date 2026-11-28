@@ -592,3 +592,28 @@ export function createSelect(container, { label, options, value, onChange }) {
     },
   };
 }
+
+// 글자를 입력받는 칸. 값이 바뀔 때마다 onInput을 부른다.
+export function createTextInput(container, { label, value, onInput }) {
+  const wrapper = document.createElement("label");
+  wrapper.className = "interactive-figure-text";
+  const name = document.createElement("span");
+  name.textContent = label;
+  const input = document.createElement("input");
+  input.type = "text";
+  input.value = value;
+  input.spellcheck = false;
+  input.autocomplete = "off";
+  input.setAttribute("autocapitalize", "off");
+  input.addEventListener("input", () => onInput(input.value));
+  wrapper.append(name, input);
+  controls(container).append(wrapper);
+  return {
+    get value() {
+      return input.value;
+    },
+    set(newValue) {
+      input.value = newValue;
+    },
+  };
+}
