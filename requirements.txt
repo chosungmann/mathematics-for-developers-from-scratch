@@ -1,0 +1,7 @@
+# NumPy and matplotlib match the versions shipped with Pyodide 314.0.8
+# (Python 3.14), so that the tests and the reader's browser compute
+# with the same code. Change them together with PYODIDE_VERSION in
+# book/src/interactive/python_worker.js.
+numpy==2.4.6
+matplotlib==3.10.8
+pytest==9.2.0
