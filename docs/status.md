@@ -4,9 +4,11 @@
 
 ## 다음에 할 일
 
-**15장 "미분 규칙"을 씁니다**(제안서 6절). 3부의 둘째 장입니다.
+**16장 "연쇄 법칙"을 씁니다**(제안서 6절).
 
-14장에서 만든 `slope_at`(가운데를 재는 수치 미분)으로 15장의 모든 공식을 검산합니다.
+15장에서 시그모이드와 tanh의 도함수는 결과만 주고 유도를 16장으로 미뤘습니다. 16장에서
+연쇄 법칙으로 유도합니다. 제곱 오차의 도함수 2(예측 − 정답)도 15장에서는 괄호를 풀어 구했는데,
+16장에서 연쇄 법칙으로 다시 구합니다.
 
 저자는 묻지 말고 처음부터 끝까지 계획대로 진행하라고 했습니다(2026-11-28).
 장을 끝낼 때마다 커밋하고 푸시한 뒤 다음 장으로 넘어갑니다.
@@ -30,6 +32,7 @@
 | 12. 신경망의 한 층 | 2026-11-28 | `neuron`, `layer`, `batch`, `linear_class`, `parameter_count`, `xor_batch` | `ch12_boundary`, `ch12_shapes` | `Linear` 클래스를 PyTorch와 같은 관례(가중치 모양이 출력 × 입력, `X @ W.T + b`)로 만듦. 28장이 이 클래스에서 출발 |
 | 13. 텐서와 브로드캐스팅 | 2026-11-28 | `tensors`, `axis`, `reshape`, `broadcasting`, `pitfall`, `elementwise`, `center` | `ch13_broadcast` | "차원"의 두 뜻을 정리하고 책에서는 "축이 몇 개"로 쓰기로 함. (N, 1) − (N,) 실수를 실행 칸으로 보임. 그림의 규칙은 난수 2000쌍으로 NumPy와 대조 |
 | 14. 변화율과 기울기 | 2026-11-28 | `average_rate`, `derivative_of_square`, `plot_tangent`, `linear_approximation`, `step_size`, `descent_preview` | `ch14_secant`, `ch14_zoom` | 극한은 "다가가는 값"으로만 설명. x²의 도함수를 정의에서 손으로 유도. 수치 미분의 간격과 부동소수점 오차. 경사 하강법 열 걸음을 미리 보임 |
+| 15. 미분 규칙 | 2026-11-28 | `power_rule`, `polynomial`, `product_rule`, `exponential_and_logarithm`, `activation_derivatives`, `plot_sigmoid_derivative`, `loss_derivative` | `ch15_polynomial`, `ch15_derivative` | 모든 규칙을 수치 미분과 대조하는 테스트. 곱의 법칙은 직사각형으로 설명. 이계도함수는 이름만. 규칙표는 장 끝에 두고 부록 B가 다시 모음 |
 
 ## 저자가 확인할 것
 
@@ -83,6 +86,9 @@
   끊깁니다(`ch14_zoom`).
 - 슬라이더 옆의 글자를 값 그대로가 아니라 다르게 보이려면 `createSlider`에
   `format`을 줍니다.
+- 한 장의 예제는 이름 공간을 함께 쓰므로, 뒤 예제가 앞 예제의 변수 이름을 다른
+  뜻으로 다시 쓰지 않게 합니다. 테스트가 앞 예제의 변수를 읽을 때 틀린 값을
+  보게 됩니다(15장에서 겪음).
 - 신경망과 계산 그래프 같은 그림은 `figure.js`의 `createDiagram`으로
   그립니다.
 

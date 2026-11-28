@@ -1,0 +1,7 @@
+power_rule.py
+polynomial.py
+product_rule.py
+exponential_and_logarithm.py
+activation_derivatives.py
+plot_sigmoid_derivative.py
+loss_derivative.py
