@@ -1,0 +1,8 @@
+overfit_polynomial.py
+plot_overfit.py
+ridge.py
+plot_strength.py
+weight_decay_step.py
+sparse.py
+dropout.py
+digits_small.py

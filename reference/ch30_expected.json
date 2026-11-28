@@ -1,0 +1,15 @@
+{
+  "torch_version": "2.15.0",
+  "sgd_weight_decay_step": [
+    1.95,
+    -0.97,
+    0.485
+  ],
+  "dropout_training_values": [
+    0.0,
+    2.0
+  ],
+  "dropout_evaluation_values": [
+    1.0
+  ]
+}
