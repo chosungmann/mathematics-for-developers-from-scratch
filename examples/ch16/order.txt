@@ -1,0 +1,5 @@
+chain_basic.py
+sigmoid_derivation.py
+neuron_loss.py
+one_update.py
+vanishing.py

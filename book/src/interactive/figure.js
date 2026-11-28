@@ -21,7 +21,8 @@ const VIEW_WIDTH = 600;
 const MARGIN = 32;
 const FONT_FAMILY = "-apple-system, Segoe UI, Noto Sans KR, sans-serif";
 
-function svgElement(name, attributes = {}) {
+// SVG 요소를 만든다. 도우미로 그릴 수 없는 모양을 그림이 직접 그릴 때 쓴다.
+export function svgElement(name, attributes = {}) {
   const element = document.createElementNS(SVG_NAMESPACE, name);
   for (const [key, value] of Object.entries(attributes)) {
     element.setAttribute(key, value);
