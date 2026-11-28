@@ -11,7 +11,20 @@
     return import(new URL(name, base).href);
   }
 
+  // mdBook은 화살표 키로 앞뒤 장을 넘기고 s 키로 검색을 연다. 실행 칸에서 코드를
+  // 고치거나 그림의 점과 슬라이더를 키보드로 움직일 때는 그 단축키가 끼어들지
+  // 않게, 키 입력이 문서까지 올라가지 않도록 막는다.
+  function keepKeysInside(container) {
+    container.addEventListener("keydown", (event) => {
+      event.stopPropagation();
+    });
+  }
+
   function start() {
+    for (const container of document.querySelectorAll(".run-cell, .interactive-figure")) {
+      keepKeysInside(container);
+    }
+
     if (document.querySelector(".run-cell")) {
       load("run_cell.js")
         .then((module) => module.mountAll(document))
