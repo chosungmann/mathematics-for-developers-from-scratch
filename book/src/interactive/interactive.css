@@ -404,3 +404,55 @@
   font-size: 0.9em;
   color: #6b7280;
 }
+
+.interactive-figure-controls button[aria-pressed="true"] {
+  border-color: var(--links);
+  color: var(--bg);
+  background: var(--links);
+}
+
+/* 6장: 소프트맥스 막대 */
+
+.softmax-figure {
+  display: grid;
+  grid-template-columns: auto auto 1fr auto;
+  gap: 0.6em 0.9em;
+  align-items: center;
+}
+
+.softmax-name {
+  font-weight: bold;
+}
+
+.softmax-score {
+  font-family: var(--mono-font);
+  font-size: 0.9em;
+  color: #d97706;
+}
+
+.softmax-track {
+  height: 1.4em;
+  border-radius: 4px;
+  background: #f3f4f6;
+}
+
+.softmax-bar {
+  height: 100%;
+  border-radius: 4px;
+  background: #059669;
+  transition: width 0.15s;
+}
+
+.softmax-probability {
+  min-width: 3.2em;
+  text-align: right;
+  font-family: var(--mono-font);
+  font-weight: bold;
+}
+
+.softmax-total {
+  grid-column: 1 / -1;
+  text-align: right;
+  font-size: 0.9em;
+  color: #6b7280;
+}

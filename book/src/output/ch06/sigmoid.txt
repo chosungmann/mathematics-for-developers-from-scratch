@@ -1,0 +1,5 @@
+sigmoid(-6) = 0.0025
+sigmoid(-2) = 0.1192
+sigmoid( 0) = 0.5000
+sigmoid( 2) = 0.8808
+sigmoid( 6) = 0.9975

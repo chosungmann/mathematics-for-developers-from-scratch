@@ -10,7 +10,7 @@
 - [함수](part1/ch03_functions.md)
 - [지수와 로그](part1/ch04_exponents_and_logarithms.md)
 - [각도와 삼각함수](part1/ch05_angles_and_trigonometry.md)
-- [딥러닝의 단골 함수]()
+- [딥러닝의 단골 함수](part1/ch06_activation_functions.md)
 
 # 2부. 선형대수
 
