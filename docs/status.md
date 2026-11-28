@@ -4,7 +4,7 @@
 
 ## 다음에 할 일
 
-**8장 "내적"을 씁니다**(제안서 6절). 2부의 둘째 장입니다.
+**9장 "행렬"을 씁니다**(제안서 6절).
 
 저자는 묻지 말고 처음부터 끝까지 계획대로 진행하라고 했습니다(2026-11-28).
 장을 끝낼 때마다 커밋하고 푸시한 뒤 다음 장으로 넘어갑니다.
@@ -21,6 +21,7 @@
 | 5. 각도와 삼각함수 | 2026-11-28 | `radians`, `unit_circle`, `plot_waves`, `frequency`, `cosine_schedule` | `ch05_circle_wave`, `ch05_wave` | 삼각형이 아니라 단위원으로 정의. 코사인 유사도(8장), 위치 인코딩(33장), 코사인 스케줄(31장)을 예고 |
 | 6. 딥러닝의 단골 함수 | 2026-11-28 | `sigmoid`, `plot_activations`, `saturation`, `softmax`, `softmax_stable` | `ch06_activations`, `ch06_softmax` | 수치 미분으로 포화를 보임(14장의 예고). GELU는 자바스크립트에 erf가 없어 근사식으로 그리고, 테스트가 `math.erf`와 대조 |
 | 7. 벡터 | 2026-11-28 | `array_basics`, `add_and_scale`, `norm`, `image_as_vector`, `update_step` | `ch07_addition`, `ch07_scale` | NumPy 배열을 정식으로 소개. 경사 하강법의 한 걸음을 벡터 연산으로 미리 보임 |
+| 8. 내적 | 2026-11-28 | `dot_product`, `geometric`, `cosine_similarity`, `word_vectors`, `projection`, `pattern_detector` | `ch08_dot`, `ch08_projection` | 두 정의가 같다는 것은 증명하지 않고 한 경우로 납득시킨 뒤 난수 200쌍으로 테스트. 단어 벡터는 손으로 지어낸 것임을 본문에 밝힘 |
 
 ## 저자가 확인할 것
 
@@ -61,6 +62,7 @@
   버리는 것을 발견했습니다. `loader.js`가 실행 칸과 그림 안의 키 입력을
   문서로 올려 보내지 않게 막았습니다. 장을 확인할 때 점에 초점을 두고
   화살표 키를 눌러 값이 바뀌고 페이지가 그대로인지 봅니다.
+- SVG 그림의 글자에 `<`나 `>`를 쓸 때는 `&lt;`, `&gt;`로 적습니다.
 - 신경망과 계산 그래프 같은 그림은 `figure.js`의 `createDiagram`으로
   그립니다.
 

@@ -1,0 +1,6 @@
+dot_product.py
+geometric.py
+cosine_similarity.py
+word_vectors.py
+projection.py
+pattern_detector.py
