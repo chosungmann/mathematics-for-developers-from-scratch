@@ -27,7 +27,7 @@
 - [변화율과 기울기](part3/ch14_rate_of_change.md)
 - [미분 규칙](part3/ch15_differentiation_rules.md)
 - [연쇄 법칙](part3/ch16_chain_rule.md)
-- [적분]()
+- [적분](part3/ch17_integration.md)
 - [편미분과 그래디언트]()
 - [손실 함수와 경사 하강법]()
 - [SGD, 모멘텀, Adam]()

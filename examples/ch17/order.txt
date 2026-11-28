@@ -1,0 +1,6 @@
+riemann_sum.py
+plot_bars.py
+integrate.py
+fundamental_theorem.py
+bell_curve.py
+sampling_average.py

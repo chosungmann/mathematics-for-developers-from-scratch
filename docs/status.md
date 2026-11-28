@@ -4,10 +4,10 @@
 
 ## 다음에 할 일
 
-**17장 "적분"을 씁니다**(제안서 6절).
+**18장 "편미분과 그래디언트"를 씁니다**(제안서 6절).
 
-17장은 3부에서 곁가지입니다. 적분은 4부의 연속 확률 분포(넓이가 확률)를 위해 "잘게 쪼개 쌓은
-넓이"로만 다룹니다. 손으로 적분하는 기법은 다음 판입니다.
+18장부터 입력이 여러 개인 함수를 다룹니다. 곡면과 등고선 그림이 필요합니다. 등고선은
+`figure.js`에 없으므로 그리는 도우미를 새로 만들어야 합니다.
 
 저자는 묻지 말고 처음부터 끝까지 계획대로 진행하라고 했습니다(2026-11-28).
 장을 끝낼 때마다 커밋하고 푸시한 뒤 다음 장으로 넘어갑니다.
@@ -33,6 +33,7 @@
 | 14. 변화율과 기울기 | 2026-11-28 | `average_rate`, `derivative_of_square`, `plot_tangent`, `linear_approximation`, `step_size`, `descent_preview` | `ch14_secant`, `ch14_zoom` | 극한은 "다가가는 값"으로만 설명. x²의 도함수를 정의에서 손으로 유도. 수치 미분의 간격과 부동소수점 오차. 경사 하강법 열 걸음을 미리 보임 |
 | 15. 미분 규칙 | 2026-11-28 | `power_rule`, `polynomial`, `product_rule`, `exponential_and_logarithm`, `activation_derivatives`, `plot_sigmoid_derivative`, `loss_derivative` | `ch15_polynomial`, `ch15_derivative` | 모든 규칙을 수치 미분과 대조하는 테스트. 곱의 법칙은 직사각형으로 설명. 이계도함수는 이름만. 규칙표는 장 끝에 두고 부록 B가 다시 모음 |
 | 16. 연쇄 법칙 | 2026-11-28 | `chain_basic`, `sigmoid_derivation`, `neuron_loss`, `one_update`, `vanishing` | `ch16_gears`, `ch16_neuron` | 시그모이드의 도함수를 유도. 칸 하나의 dL/dw를 손으로 계산하고 한 걸음 학습. 국소 기울기와 역전파라는 말을 처음 소개. 갈래가 갈리는 경우(여러 경로의 합)는 18장과 22장으로 미룸 |
+| 17. 적분 | 2026-11-28 | `riemann_sum`, `plot_bars`, `integrate`, `fundamental_theorem`, `bell_curve`, `sampling_average` | `ch17_riemann`, `ch17_accumulate` | 적분하는 기술은 다루지 않고 뜻만. 넓이가 확률이라는 것과 종 모양 곡선의 68%, 95%를 수치 적분으로 보임(24장의 준비). 뽑아서 평균 내는 것이 적분을 대신한다는 것으로 미니배치를 예고 |
 
 ## 저자가 확인할 것
 
