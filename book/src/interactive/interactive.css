@@ -855,3 +855,47 @@
 .digits-value {
   text-align: right;
 }
+
+/* 32장: 문장을 넣고 어텐션 가중치를 보는 그림 */
+.attention-figure {
+  color: #1f2933;
+  display: grid;
+  gap: 1.2em;
+}
+
+.attention-grid,
+.attention-meaning {
+  display: grid;
+  font-size: 0.85em;
+  gap: 2px;
+}
+
+.attention-corner {
+  color: #6b7280;
+  font-size: 0.8em;
+  padding: 0.3em 0.5em 0.3em 0;
+}
+
+.attention-head {
+  font-weight: 700;
+  padding: 0.3em 0.2em;
+  text-align: center;
+}
+
+.attention-head.attention-row {
+  padding-right: 0.6em;
+  text-align: right;
+}
+
+.attention-cell {
+  border: 1px solid #e5e7eb;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  padding: 0.45em 0.1em;
+  text-align: center;
+}
+
+.attention-cell.attention-changed {
+  background: #fef3c7;
+  border-color: #d97706;
+  font-weight: 700;
+}

@@ -51,7 +51,7 @@
 
 - [규제](part6/ch30_regularization.md)
 - [학습을 안정시키는 기법](part6/ch31_stabilizing_training.md)
-- [임베딩과 어텐션]()
+- [임베딩과 어텐션](part6/ch32_embeddings_and_attention.md)
 - [트랜스포머 한 블록]()
 - [언어 모델의 확률]()
 - [랭크와 저랭크 근사]()
