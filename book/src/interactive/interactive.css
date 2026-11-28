@@ -950,3 +950,26 @@
   margin-top: 0.5em;
   text-align: center;
 }
+
+/* 35장: 랭크를 낮추며 그림이 뭉개지는 정도를 보는 그림 */
+.low-rank-figure {
+  display: grid;
+  gap: 1em;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0 auto;
+  max-width: 30em;
+}
+
+.low-rank-title {
+  color: #6b7280;
+  font-size: 0.8em;
+  margin-bottom: 0.4em;
+  text-align: center;
+}
+
+.low-rank-canvas {
+  border: 1.5px solid #1f2933;
+  display: block;
+  image-rendering: pixelated;
+  width: 100%;
+}

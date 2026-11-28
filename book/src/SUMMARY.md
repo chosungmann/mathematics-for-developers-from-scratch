@@ -54,7 +54,7 @@
 - [임베딩과 어텐션](part6/ch32_embeddings_and_attention.md)
 - [트랜스포머 한 블록](part6/ch33_transformer_block.md)
 - [언어 모델의 확률](part6/ch34_language_model_probabilities.md)
-- [랭크와 저랭크 근사]()
+- [랭크와 저랭크 근사](part6/ch35_rank_and_low_rank.md)
 - [정밀도와 양자화]()
 
 ---

@@ -1,0 +1,9 @@
+{
+  "torch_version": "2.15.0",
+  "singular_values": [
+    6.324555320336759,
+    3.162277660168379
+  ],
+  "rank_of_product": 2,
+  "rank_of_times_table": 1
+}
