@@ -6,7 +6,7 @@ import { COLORS, createButton, createPlane, createReadout, createSlider, formatN
 export function mount(container) {
   let base = 2;
 
-  const plane = createPlane(container, { xRange: [-4, 10], yRange: [-4, 10], aspectRatio: 1.1 });
+  const plane = createPlane(container, { xRange: [-4, 10], yRange: [-4, 10], equalScale: true });
   plane.addSegment({ color: COLORS.muted, dashed: true, width: 1.5 }).set(-4, -4, 10, 10);
   const exponential = plane.addCurve((x) => base ** x, { color: COLORS.blue });
   const logarithm = plane.addCurve((x) => (x > 0 ? Math.log(x) / Math.log(base) : NaN), { color: COLORS.green });

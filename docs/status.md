@@ -4,7 +4,7 @@
 
 ## 다음에 할 일
 
-**5장 "각도와 삼각함수"를 씁니다**(제안서 6절).
+**6장 "딥러닝의 단골 함수"를 씁니다**(제안서 6절). 1부의 마지막 장입니다.
 
 저자는 묻지 말고 처음부터 끝까지 계획대로 진행하라고 했습니다(2026-11-28).
 장을 끝낼 때마다 커밋하고 푸시한 뒤 다음 장으로 넘어갑니다.
@@ -18,6 +18,7 @@
 | 2. 수와 컴퓨터의 수 | 2026-11-28 | `surprise`, `precision`, `bits`, `special`, `compare`, `epsilon` | `ch02_float16` | NumPy가 처음 나옴(여러 크기의 부동소수점을 쓰려고). 경고를 내는 NumPy 연산은 피하고 파이썬의 `float`로 `inf`와 `nan`을 보임 |
 | 3. 함수 | 2026-11-28 | `function_call`, `slope`, `parabola`, `compose`, `plot_composition` | `ch03_line`, `ch03_parabola`, `ch03_compose` | 직선끼리의 합성은 직선이라는 것으로 활성화 함수의 필요를 보임. 매개변수 θ와 손실 함수 L(θ) 표기를 소개 |
 | 4. 지수와 로그 | 2026-11-28 | `powers`, `growth`, `euler`, `logarithm`, `log_rules`, `underflow`, `log_sum_exp` | `ch04_exp_log`, `ch04_underflow` | 언더플로와 log-sum-exp까지 다룸. `math.exp`는 넘치면 오류를 내므로 `try`로 잡아 보임 |
+| 5. 각도와 삼각함수 | 2026-11-28 | `radians`, `unit_circle`, `plot_waves`, `frequency`, `cosine_schedule` | `ch05_circle_wave`, `ch05_wave` | 삼각형이 아니라 단위원으로 정의. 코사인 유사도(8장), 위치 인코딩(33장), 코사인 스케줄(31장)을 예고 |
 
 ## 저자가 확인할 것
 
@@ -48,6 +49,8 @@
 - 실행 칸에서 경고(`RuntimeWarning`)가 나는 코드는 쓰지 않습니다. 저장된
   출력에는 표준 출력만 담기는데 브라우저에서는 경고도 보여서 둘이
   달라집니다.
+- 원처럼 가로세로 비율이 맞아야 하는 그림은 `createPlane`에
+  `equalScale: true`를 줍니다.
 - 신경망과 계산 그래프 같은 그림은 `figure.js`의 `createDiagram`으로
   그립니다.
 

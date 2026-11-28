@@ -51,10 +51,13 @@ function formatTick(value, step) {
 }
 
 // 흰 배경의 좌표 평면을 만든다. 폭은 컨테이너에 맞춰 줄어든다.
-export function createPlane(container, { xRange, yRange, aspectRatio = 1.5 }) {
+// equalScale이 참이면 가로와 세로의 한 칸 길이를 같게 맞춘다(원이 원으로 보인다).
+export function createPlane(container, { xRange, yRange, aspectRatio = 1.5, equalScale = false }) {
   const [xMinimum, xMaximum] = xRange;
   const [yMinimum, yMaximum] = yRange;
-  const viewHeight = VIEW_WIDTH / aspectRatio;
+  const viewHeight = equalScale
+    ? 2 * MARGIN + ((VIEW_WIDTH - 2 * MARGIN) * (yMaximum - yMinimum)) / (xMaximum - xMinimum)
+    : VIEW_WIDTH / aspectRatio;
 
   const svg = svgElement("svg", {
     viewBox: `0 0 ${VIEW_WIDTH} ${viewHeight}`,
@@ -270,6 +273,24 @@ export function createPlane(container, { xRange, yRange, aspectRatio = 1.5 }) {
     return label;
   };
 
+  // 원. 가로와 세로의 눈금 비율이 달라도 수학 좌표의 원으로 그린다.
+  plane.addCircle = function ({ x, y, radius, color = COLORS.muted, width = 1.5 }) {
+    const [centerX, centerY] = plane.toScreen(x, y);
+    const [edgeX] = plane.toScreen(x + radius, y);
+    const [, edgeY] = plane.toScreen(x, y + radius);
+    curveLayer.append(
+      svgElement("ellipse", {
+        cx: centerX,
+        cy: centerY,
+        rx: Math.abs(edgeX - centerX),
+        ry: Math.abs(edgeY - centerY),
+        fill: "none",
+        stroke: color,
+        "stroke-width": width,
+      }),
+    );
+  };
+
   // 두 점을 잇는 선분. 값이 바뀌면 set으로 옮긴다.
   plane.addSegment = function ({ color = COLORS.muted, dashed = false, width = 2 } = {}) {
     const element = svgElement("line", { stroke: color, "stroke-width": width });
@@ -446,7 +467,9 @@ export function createDiagram(container, { width, height }) {
 
 // 숫자를 그림에 쓸 글자로 바꾼다. 빼기 기호는 폭이 맞는 '−'를 쓴다.
 export function formatNumber(value, decimals = 1) {
-  return value.toFixed(decimals).replace("-", "−");
+  const text = value.toFixed(decimals);
+  // 반올림해서 0이 된 음수는 "−0.0"이 아니라 "0.0"으로 보여 준다.
+  return Number(text) === 0 ? text.replace("-", "") : text.replace("-", "−");
 }
 
 // 그림 아래 조작부에 버튼을 놓는다.
