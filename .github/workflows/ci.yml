@@ -21,6 +21,14 @@ jobs:
           python-version: "3.14"
       - name: Install Python packages
         run: pip install -r requirements.txt
+      # The data is not in the repository; chapter 28 reads it from data/.
+      - name: Cache downloaded data
+        uses: actions/cache@v6
+        with:
+          path: data
+          key: data-${{ hashFiles('scripts/download_data.py') }}
+      - name: Download data
+        run: python scripts/download_data.py
       - name: Test the examples and their stored outputs
         run: pytest examples -v
       - name: Cache mdbook-katex

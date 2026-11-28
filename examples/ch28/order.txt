@@ -1,0 +1,9 @@
+load_digits.py
+plot_samples.py
+prepare.py
+network.py
+forward.py
+backward.py
+train.py
+plot_training.py
+mistakes.py

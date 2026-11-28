@@ -77,6 +77,10 @@
 ### 커밋 전 확인
 
 ```bash
+python3 scripts/download_data.py
+```
+
+```bash
 python3 scripts/generate_outputs.py --check
 ```
 
@@ -228,7 +232,10 @@ mdbook build book
 - 다른 책과 강의에서는 아이디어만 참고하고 문장과 그림은 가져오지
   않습니다.
 - 데이터는 저장소에 넣지 않고 원래 공개 위치에서 내려받습니다(`data/`,
-  Git이 무시).
+  Git이 무시). `scripts/download_data.py`가 받고 SHA-256으로 확인합니다.
+  브라우저의 실행 칸과 그림은 `book/src/interactive/data_files.js`에 적힌
+  위치에서 같은 파일을 받습니다. 데이터를 더할 때는 두 곳에 함께 적고,
+  라이선스와 출처를 본문의 각주에 답니다.
 - 원고에는 아직 라이선스를 붙이지 않습니다.
 
 ## 저자와 일하는 법

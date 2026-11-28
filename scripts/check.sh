@@ -4,6 +4,7 @@
 set -eu
 cd "$(dirname "$0")/.."
 PYTHON="${PYTHON:-python3}"
+"$PYTHON" scripts/download_data.py
 "$PYTHON" scripts/generate_outputs.py --check
 "$PYTHON" -m pytest examples -q
 mdbook build book

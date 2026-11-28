@@ -10,6 +10,8 @@
 //
 // Pyodide는 모듈 형식의 Worker에서만 동작한다.
 
+import { dataFilesIn, loadDataFile } from "./data_files.js";
+
 // requirements.txt의 NumPy, matplotlib 버전과 함께 바꾼다.
 const PYODIDE_VERSION = "314.0.8";
 const PYODIDE_URL = `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/pyodide.mjs`;
@@ -112,6 +114,28 @@ self.onmessage = async (event) => {
   } catch (error) {
     // 코드에 문법 오류가 있으면 여기서 실패할 수 있다. 실행 단계가 같은
     // 오류를 파이썬의 말로 다시 알려 주므로 넘어간다.
+  }
+
+  // 코드가 데이터 파일을 읽으면, 파이썬이 볼 수 있는 자리에 미리 받아 둔다.
+  try {
+    for (const path of dataFilesIn(code)) {
+      if (!pyodide.FS.analyzePath(path).exists) {
+        self.postMessage({ type: "status", identifier, text: "데이터를 내려받는 중이에요." });
+        const bytes = await loadDataFile(path);
+        pyodide.FS.mkdirTree(path.slice(0, path.lastIndexOf("/")));
+        pyodide.FS.writeFile(path, bytes);
+      }
+    }
+  } catch (error) {
+    self.postMessage({
+      type: "result",
+      identifier,
+      standardOutput: "",
+      images: [],
+      error: `데이터를 내려받지 못했어요. 인터넷 연결을 확인하고 다시 실행해 보세요.\n${error}`,
+      failure: null,
+    });
+    return;
   }
 
   self.postMessage({ type: "status", identifier, text: "실행 중이에요." });

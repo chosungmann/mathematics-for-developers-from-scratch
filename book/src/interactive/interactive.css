@@ -764,3 +764,94 @@
   text-align: center;
   font-weight: bold;
 }
+
+/* 28장: 숫자를 그려 넣고 층마다 값을 보는 그림 */
+.digits-figure {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1em;
+  align-items: start;
+}
+
+@media (max-width: 34em) {
+  .digits-figure {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .digits-figure .digits-column:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+.digits-title {
+  color: #6b7280;
+  font-size: 0.8em;
+  margin-bottom: 0.4em;
+  text-align: center;
+}
+
+.digits-grid {
+  aspect-ratio: 1;
+  border: 1.5px solid #1f2933;
+  cursor: crosshair;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  touch-action: none;
+}
+
+.digits-grid:focus-visible {
+  outline: 3px solid #d97706;
+  outline-offset: 2px;
+}
+
+.digits-cell {
+  border: 0.5px solid #e5e7eb;
+}
+
+.digits-cell.digits-cursor {
+  box-shadow: inset 0 0 0 2.5px #d97706;
+}
+
+.digits-hidden {
+  aspect-ratio: 1;
+  border: 1.5px solid #2563eb;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.digits-hidden-cell {
+  border: 0.5px solid #dbeafe;
+}
+
+.digits-row {
+  align-items: center;
+  color: #1f2933;
+  display: grid;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8em;
+  gap: 0.4em;
+  grid-template-columns: 1em 1fr 3.2em;
+  line-height: 1.55;
+}
+
+.digits-track {
+  background: #f3f4f6;
+  height: 0.8em;
+}
+
+.digits-fill {
+  background: #93c5fd;
+  height: 100%;
+}
+
+.digits-row.digits-guess {
+  font-weight: 700;
+}
+
+.digits-row.digits-guess .digits-fill {
+  background: #d97706;
+}
+
+.digits-value {
+  text-align: right;
+}
