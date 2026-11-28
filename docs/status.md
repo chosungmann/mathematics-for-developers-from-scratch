@@ -4,12 +4,12 @@
 
 ## 다음에 할 일
 
-**23장 "확률의 기초"를 씁니다**(제안서 6절). 4부 "확률과 통계"의 첫
-장입니다.
+**24장 "확률변수와 분포"를 씁니다**(제안서 6절). 4부의 둘째 장입니다.
 
-3부(14~22장)가 끝났습니다. 4부는 23 확률의 기초, 24 확률변수와 분포,
-25 데이터를 요약하는 통계, 26 최대가능도 추정, 27 정보 이론입니다. 17장이
-"넓이가 확률"이라는 것과 종 모양 곡선을 미리 보였습니다.
+24장은 이산과 연속, 기댓값, 분산, 베르누이·범주형·정규분포입니다. 움직이는
+그림은 평균과 표준편차로 분포 모양을 바꾸고 표본을 뽑는 것입니다. 17장이
+종 모양 곡선의 넓이를, 23장이 "확률은 넓이, 많이 해 보면 비율이 다가간다"를
+다뤘습니다.
 
 저자는 묻지 말고 처음부터 끝까지 계획대로 진행하라고 했습니다(2026-11-28).
 장을 끝낼 때마다 커밋하고 푸시한 뒤 다음 장으로 넘어갑니다.
@@ -41,6 +41,7 @@
 | 20. SGD, 모멘텀, Adam | 2026-11-28 | `minibatch_gradient`, `noise_shrinks`, `sgd_loop`, `momentum_by_hand`, `optimizers`, `adam_first_step` | `ch20_minibatch`, `ch20_race` | 세 방법의 비교는 각 방법에 가장 잘 맞는 학습률을 미리 찾아서 정직하게 제시(경사 하강법 112걸음, 모멘텀 61, Adam 66). Adam의 장점을 "가장 빠름"이 아니라 "학습률에 덜 민감함"으로 설명. 모멘텀은 PyTorch와 같은 식(v ← βv + g) |
 | 21. 벡터와 행렬의 미분 | 2026-11-28 | `jacobian_of_linear`, `jacobian_kinds`, `layer_gradients`, `check_gradients`, `batch_gradients`, `linear_backward` | `ch21_jacobian`, `ch21_shapes` | 층의 그래디언트 세 식을 "모양을 맞추면 식이 정해진다"로 이끌고, 원소별로 따져 확인한 뒤 수치 미분으로 검사. 12장의 `Linear`에 `backward`를 더함(28장이 이것을 씀) |
 | 22. 역전파 완전 해부 | 2026-11-28 | `by_hand`, `value_class`, `use_value`, `accumulate`, `train_xor`, `plot_xor_loss` | `ch22_graph`, `ch22_neuron` | 계산 그래프를 손으로 거꾸로 따라간 뒤 자동 미분 클래스 `Value`를 만들어 0장의 XOR 신경망을 학습. `Value`의 그래디언트는 PyTorch 2.15.0의 값과 대조(`reference/ch22_expected.json`) |
+| 23. 확률의 기초 | 2026-11-28 | `dice_frequency`, `two_dice`, `conditional`, `independence`, `bayes_by_counting`, `bayes_rule`, `plot_posterior`, `simulate_screening`, `sentence_probability` | `ch23_frequency`, `ch23_area` | 확률을 넓이로 설명. 조건부 확률은 "세계를 좁힌다". 베이즈 정리는 만 명을 세어 본 뒤 식으로. 표기는 P(A, B)와 P(A \| B). 사전·사후 확률과 가능도라는 이름을 소개(26장의 준비) |
 
 ## 저자가 확인할 것
 
@@ -126,6 +127,10 @@
   22장 연습 4(그래디언트를 지우지 않으면)는 "발산한다"가 아니라 "오르내리며
   덜 줄어든다"가 사실이었습니다.
 - 그림의 글에도 숫자나 이름 뒤에 조사(을/를, 은/는)를 붙이지 않습니다.
+- 예제 파일 이름을 `test_`로 시작하거나 `_test`로 끝내지 않습니다. pytest가
+  테스트로 알고 따로 실행하려다 실패합니다(23장에서 겪음).
+- 분수로 딱 떨어지는 확률은 표준 라이브러리의 `fractions.Fraction`으로
+  보입니다.
 
 ## 뼈대에서 정한 것 (2026-11-28)
 

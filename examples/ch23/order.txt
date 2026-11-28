@@ -1,0 +1,9 @@
+dice_frequency.py
+two_dice.py
+conditional.py
+independence.py
+bayes_by_counting.py
+bayes_rule.py
+plot_posterior.py
+simulate_screening.py
+sentence_probability.py
