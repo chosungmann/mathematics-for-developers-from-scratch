@@ -899,3 +899,54 @@
   border-color: #d97706;
   font-weight: 700;
 }
+
+/* 34장: 온도, top-k, top-p로 다음 토큰의 분포를 바꾸는 그림 */
+.decoding-figure {
+  color: #1f2933;
+}
+
+.decoding-title {
+  font-weight: 700;
+  margin-bottom: 0.6em;
+  text-align: center;
+}
+
+.decoding-row {
+  align-items: center;
+  display: grid;
+  font-size: 0.9em;
+  gap: 0.6em;
+  grid-template-columns: 5.5em 1fr 3.4em;
+  line-height: 1.7;
+}
+
+.decoding-name {
+  text-align: right;
+}
+
+.decoding-track {
+  background: #f3f4f6;
+  height: 1em;
+}
+
+.decoding-fill {
+  background: #2563eb;
+  height: 100%;
+}
+
+.decoding-value {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  text-align: right;
+}
+
+.decoding-row.decoding-removed {
+  color: #9ca3af;
+  text-decoration: line-through;
+}
+
+.decoding-rest {
+  color: #6b7280;
+  font-size: 0.8em;
+  margin-top: 0.5em;
+  text-align: center;
+}
