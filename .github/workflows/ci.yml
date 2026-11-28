@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  MDBOOK_VERSION: "0.4.48"
+  MDBOOK_KATEX_VERSION: "0.9.4"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # The Python version matches the one inside Pyodide (see requirements.txt).
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+      - name: Test the examples and their stored outputs
+        run: pytest examples -v
+      - name: Cache mdbook-katex
+        uses: actions/cache@v6
+        with:
+          path: ~/.cargo/bin/mdbook-katex
+          key: mdbook-katex-${{ env.MDBOOK_KATEX_VERSION }}-${{ runner.os }}
+      - name: Install mdBook and mdbook-katex
+        run: sh scripts/install_mdbook.sh
+      - name: Build book
+        run: mdbook build book

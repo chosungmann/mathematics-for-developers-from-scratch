@@ -1,0 +1,53 @@
+name: Deploy book to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "book/**"
+      - "examples/**"
+      - "scripts/install_mdbook.sh"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  MDBOOK_VERSION: "0.4.48"
+  MDBOOK_KATEX_VERSION: "0.9.4"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Cache mdbook-katex
+        uses: actions/cache@v6
+        with:
+          path: ~/.cargo/bin/mdbook-katex
+          key: mdbook-katex-${{ env.MDBOOK_KATEX_VERSION }}-${{ runner.os }}
+      - name: Install mdBook and mdbook-katex
+        run: sh scripts/install_mdbook.sh
+      - uses: actions/configure-pages@v6
+      - name: Build book
+        run: mdbook build book
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: book/build
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
