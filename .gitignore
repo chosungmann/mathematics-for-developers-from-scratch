@@ -1,0 +1,12 @@
+# mdBook output
+/book/build/
+
+# Python
+__pycache__/
+.pytest_cache/
+
+# Downloaded data
+/data/
+
+# macOS
+.DS_Store
