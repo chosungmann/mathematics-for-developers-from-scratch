@@ -4,10 +4,9 @@
 
 ## 다음에 할 일
 
-**14장 "변화율과 기울기"를 씁니다**(제안서 6절). 3부의 첫 장입니다. 2부(7~13장)는 끝났습니다.
+**15장 "미분 규칙"을 씁니다**(제안서 6절). 3부의 둘째 장입니다.
 
-3부는 책에서 가장 긴 부이고(14~22장), 저자가 가장 어려워하는 미적분입니다. 6장에서 수치 미분으로
-기울기를 잰 적이 있고(`slope` 함수), 0장과 3장에서 오차의 골짜기를 봤습니다. 거기서 출발합니다.
+14장에서 만든 `slope_at`(가운데를 재는 수치 미분)으로 15장의 모든 공식을 검산합니다.
 
 저자는 묻지 말고 처음부터 끝까지 계획대로 진행하라고 했습니다(2026-11-28).
 장을 끝낼 때마다 커밋하고 푸시한 뒤 다음 장으로 넘어갑니다.
@@ -30,6 +29,7 @@
 | 11. 행렬곱, 전치, 단위행렬 | 2026-11-28 | `product`, `composition`, `shapes`, `identity`, `transpose`, `layers_collapse`, `pairwise` | `ch11_order`, `ch11_entries` | 역행렬은 뜻과 `np.linalg.inv`의 이름만. 되돌리는 행렬은 손으로 적어 출력이 플랫폼에 따라 달라지지 않게 함. E @ E.T로 어텐션의 QKᵀ를 예고 |
 | 12. 신경망의 한 층 | 2026-11-28 | `neuron`, `layer`, `batch`, `linear_class`, `parameter_count`, `xor_batch` | `ch12_boundary`, `ch12_shapes` | `Linear` 클래스를 PyTorch와 같은 관례(가중치 모양이 출력 × 입력, `X @ W.T + b`)로 만듦. 28장이 이 클래스에서 출발 |
 | 13. 텐서와 브로드캐스팅 | 2026-11-28 | `tensors`, `axis`, `reshape`, `broadcasting`, `pitfall`, `elementwise`, `center` | `ch13_broadcast` | "차원"의 두 뜻을 정리하고 책에서는 "축이 몇 개"로 쓰기로 함. (N, 1) − (N,) 실수를 실행 칸으로 보임. 그림의 규칙은 난수 2000쌍으로 NumPy와 대조 |
+| 14. 변화율과 기울기 | 2026-11-28 | `average_rate`, `derivative_of_square`, `plot_tangent`, `linear_approximation`, `step_size`, `descent_preview` | `ch14_secant`, `ch14_zoom` | 극한은 "다가가는 값"으로만 설명. x²의 도함수를 정의에서 손으로 유도. 수치 미분의 간격과 부동소수점 오차. 경사 하강법 열 걸음을 미리 보임 |
 
 ## 저자가 확인할 것
 
@@ -78,6 +78,11 @@
 - 변형한 격자를 그리는 정적인 그림은 `common.py`의 `transformed_panel`을 씁니다.
 - 선택 목록이 필요한 그림은 `figure.js`의 `createSelect`를 씁니다.
 - 글자를 입력받는 그림은 `figure.js`의 `createTextInput`을 씁니다.
+- 슬라이더를 움직일 때 그림을 다시 그려야 하면, 그림을 담는 자리(`stage`)만
+  비우고 슬라이더는 한 번만 만듭니다. 슬라이더까지 다시 만들면 끄는 도중에
+  끊깁니다(`ch14_zoom`).
+- 슬라이더 옆의 글자를 값 그대로가 아니라 다르게 보이려면 `createSlider`에
+  `format`을 줍니다.
 - 신경망과 계산 그래프 같은 그림은 `figure.js`의 `createDiagram`으로
   그립니다.
 

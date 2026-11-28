@@ -1,0 +1,6 @@
+average_rate.py
+derivative_of_square.py
+plot_tangent.py
+linear_approximation.py
+step_size.py
+descent_preview.py

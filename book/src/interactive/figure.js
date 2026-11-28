@@ -390,7 +390,8 @@ function controls(container) {
 }
 
 // 이름과 현재 값을 함께 보여 주는 슬라이더.
-export function createSlider(container, { label, minimum, maximum, step, value, onInput }) {
+// format을 주면 슬라이더 옆에 보이는 글자를 그 함수로 만든다.
+export function createSlider(container, { label, minimum, maximum, step, value, onInput, format = null }) {
   const decimals = step < 1 ? Math.ceil(-Math.log10(step)) : 0;
   const wrapper = document.createElement("label");
   wrapper.className = "interactive-figure-slider";
@@ -407,7 +408,9 @@ export function createSlider(container, { label, minimum, maximum, step, value, 
   controls(container).append(wrapper);
 
   const show = () => {
-    shown.textContent = Number(input.value).toFixed(decimals).replace("-", "−");
+    shown.textContent = format
+      ? format(Number(input.value))
+      : Number(input.value).toFixed(decimals).replace("-", "−");
   };
   const slider = {
     get value() {
