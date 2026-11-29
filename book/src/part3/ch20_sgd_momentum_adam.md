@@ -31,7 +31,7 @@ Adam(...)`이라는 줄을 본 적이 있다면, 이 장을 읽고 나면 그 �
 
 그래디언트에도 그렇게 해요. 데이터를 조금만 뽑아서 그 묶음의
 그래디언트를 구하고, 그걸로 한 걸음을 떼요. 이렇게 뽑은 작은 묶음을
-**미니배치**(mini-batch)라고 해요. 12장에서 본 배치가 이거였어요.
+**미니배치**(mini-batch)라고 해요. [12장](../part2/ch12_one_layer.md)에서 본 배치가 이거였어요.
 
 <div class="run-cell">
 
@@ -335,7 +335,7 @@ optimizer = torch.optim.AdamW(model.parameters(), lr=0.001, weight_decay=0.01)
 - `SGD`의 `momentum=0.9`가 이 장의 $\beta$예요.
 - `Adam`의 학습률 기본값은 0.001이에요. 걸음의 크기가 대략 학습률과
   같아지니, 경사 하강법보다 훨씬 작은 값을 써요.
-- `AdamW`는 Adam에 30장에서 배울 가중치 감쇠를 제대로 붙인 것이에요.
+- `AdamW`는 Adam에 [30장](../part6/ch30_regularization.md)에서 배울 가중치 감쇠를 제대로 붙인 것이에요.
   트랜스포머를 학습시킬 때 가장 흔히 쓰여요.
 
 어느 것을 쓸지 고민되면 `AdamW`로 시작하는 경우가 많아요. 그림을 다루는
@@ -349,7 +349,7 @@ optimizer = torch.optim.AdamW(model.parameters(), lr=0.001, weight_decay=0.01)
 **좋은 옵티마이저도 학습률은 필요해요.** Adam이 덜 민감하다고 했지만
 상관없다는 뜻은 아니에요. 그리고 실제 학습에서는 학습률을 고정하지 않고
 걸음이 쌓일수록 바꿔요. [5장](../part1/ch05_angles_and_trigonometry.md)에서
-본 코사인 스케줄이 그 예예요. 31장에서 다뤄요.
+본 코사인 스케줄이 그 예예요. [31장](../part6/ch31_stabilizing_training.md)에서 다뤄요.
 
 ## 세 줄 요약
 

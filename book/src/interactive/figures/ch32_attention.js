@@ -1,5 +1,5 @@
 // 32장: 문장을 넣고 어텐션 가중치를 본다.
-// 낱말 버튼을 눌러 문장을 만들면, 줄마다 "이 토큰이 어느 토큰을 얼마나 보는가"가 표로 나온다.
+// 단어 버튼을 눌러 문장을 만들면, 줄마다 "이 토큰이 어느 토큰을 얼마나 보는가"가 표로 나온다.
 // 아래 표는 문맥에서 온 것을 더해 고쳐진 벡터의 과일 칸과 탈것 칸이다.
 // 임베딩과 세 변환(쿼리, 키, 값)은 examples/ch32/embedding.py, attention.py와 같다.
 
@@ -53,7 +53,7 @@ export function mount(container) {
     grid.replaceChildren();
     meaning.replaceChildren();
     if (tokens.length === 0) {
-      readout.set("낱말 버튼을 눌러 문장을 만들어 보세요.");
+      readout.set("단어 버튼을 눌러 문장을 만들어 보세요.");
       return;
     }
     const { weights, updated } = attend(tokens, causal);
@@ -101,7 +101,7 @@ export function mount(container) {
     });
   }
   createButton(container, {
-    label: "끝 낱말 지우기",
+    label: "끝 단어 지우기",
     onClick() {
       tokens.pop();
       draw();

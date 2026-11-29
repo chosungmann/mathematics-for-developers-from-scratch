@@ -126,7 +126,7 @@ def figure_block():
 def figure_whole():
     """토큰 번호에서 다음 토큰의 확률까지."""
     body = []
-    stages = [("토큰 번호", "(T,)", GRAY_BACKGROUND, MUTED), ("임베딩 + 위치", "(T, d)", BLUE_BACKGROUND, BLUE), ("블록 × N", "(T, d)", GREEN_BACKGROUND, GREEN), ("낱말마다의 점수", "(T, 낱말 수)", ORANGE_BACKGROUND, ORANGE), ("소프트맥스", "다음 토큰의 확률", RED_BACKGROUND, RED)]
+    stages = [("토큰 번호", "(T,)", GRAY_BACKGROUND, MUTED), ("임베딩 + 위치", "(T, d)", BLUE_BACKGROUND, BLUE), ("블록 × N", "(T, d)", GREEN_BACKGROUND, GREEN), ("단어마다의 점수", "(T, 단어 수)", ORANGE_BACKGROUND, ORANGE), ("소프트맥스", "다음 토큰의 확률", RED_BACKGROUND, RED)]
     for index, (title, shape, fill, stroke) in enumerate(stages):
         x = 20 + index * 152
         body.append(rectangle(x, 40, 132, 60, fill, stroke))

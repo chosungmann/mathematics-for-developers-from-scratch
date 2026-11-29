@@ -50,7 +50,7 @@ def figure_lookup():
 
 
 def figure_ambiguous():
-    """같은 '배를'의 뜻이 옆의 낱말에 따라 달라진다."""
+    """같은 '배를'의 뜻이 옆의 단어에 따라 달라진다."""
     body = []
     for row, (sentence, verb, meaning, color) in enumerate((("나는 배를 먹었다", "먹었다", "과일", GREEN), ("나는 배를 탔다", "탔다", "탈것", BLUE))):
         y = 50 + row * 110
@@ -58,7 +58,7 @@ def figure_ambiguous():
             highlighted = word == "배를"
             body += box(60 + index * 130, y, 110, 44, word, fill=ORANGE_BACKGROUND if highlighted else GRAY_BACKGROUND, stroke=ORANGE if highlighted else MUTED)
         body.append(f"<path d='M 250 {y - 4} Q 312 {y - 34} 375 {y - 4}' fill='none' stroke='{color}' stroke-width='2' marker-end='url(#arrow-{color[1:]})'/>")
-        body.append(text(312, y - 26, "옆의 낱말을 본다", color, 12))
+        body.append(text(312, y - 26, "옆의 단어를 본다", color, 12))
         body.append(line(450, y + 22, 520, y + 22, MUTED, 1.5, arrow=True))
         body += box(530, y, 170, 44, f"'배를' = {meaning}", fill="#ffffff", stroke=color)
     body.append(text(380, 250, "임베딩 표에는 '배를'의 벡터가 하나뿐이다. 뜻을 가르는 것은 문맥이다", MUTED, 13))

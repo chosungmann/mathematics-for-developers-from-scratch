@@ -107,7 +107,7 @@ def test_stack(run_chapter):
     second = run(np.array([3, 17, 42, 8, 1, 30]))
     assert first[:4] == pytest.approx(second[:4])
     assert not np.allclose(first[4:], second[4:])
-    # 같은 낱말(번호 8)이 넷째와 다섯째 자리에 있어도 위치가 달라 출력이 다르다.
+    # 같은 단어(번호 8)이 넷째와 다섯째 자리에 있어도 위치가 달라 출력이 다르다.
     assert not np.allclose(first[3], first[4])
 
 

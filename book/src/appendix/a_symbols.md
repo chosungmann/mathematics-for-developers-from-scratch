@@ -56,10 +56,10 @@ $s$, $z$도 그래요. 수학의 오랜 관례라 어쩔 수 없어요. 앞뒤 �
 | $\lVert \mathbf{w} \rVert_1, \lVert \mathbf{w} \rVert_2$ | L1 노름, L2 노름 | 절댓값의 합, 제곱의 합의 제곱근 | [30장](../part6/ch30_regularization.md) |
 | $\mathbf{a} \cdot \mathbf{b}$ | 에이 닷 비 | 내적. 같은 자리끼리 곱해서 더한다 | [8장](../part2/ch08_dot_product.md) |
 | $W$ | 더블유 | 행렬. 보통 가중치 | [9장](../part2/ch09_matrices.md) |
-| $W^\top$ | 더블유 트랜스포즈 | 전치. 줄과 열을 바꾼 것 | [11장](../part2/ch11_matrix_multiplication.md) |
+| $W^\top$ | 더블유 트랜스포즈 | 전치. 행과 열을 바꾼 것 | [11장](../part2/ch11_matrix_multiplication.md) |
 | $AB$ | 에이 비 | 행렬곱. 모양 $(m, n)(n, k) = (m, k)$ | [11장](../part2/ch11_matrix_multiplication.md) |
 | $\odot$ | 동그라미 점 | 같은 자리끼리 곱하기 | [13장](../part2/ch13_tensors_and_broadcasting.md), [28장](../part5/ch28_digit_classifier.md) |
-| $(N, D)$ | 엔 콤마 디 | 배열의 모양. 줄 $N$개, 열 $D$개 | [12장](../part2/ch12_one_layer.md), [13장](../part2/ch13_tensors_and_broadcasting.md) |
+| $(N, D)$ | 엔 콤마 디 | 배열의 모양. 행 $N$개, 열 $D$개 | [12장](../part2/ch12_one_layer.md), [13장](../part2/ch13_tensors_and_broadcasting.md) |
 | $\sigma_i \mathbf{u}_i \mathbf{v}_i^\top$ | 시그마 유 브이 트랜스포즈 | 특잇값 분해의 조각 하나 | [35장](../part6/ch35_rank_and_low_rank.md) |
 
 ## 미분과 적분

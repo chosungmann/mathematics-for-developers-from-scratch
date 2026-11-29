@@ -37,7 +37,7 @@ def bars(left, top, width, height, values, colors, labels=True):
 def figure_loop():
     """한 토큰씩 뽑아 붙이는 고리."""
     body = []
-    stages = [("지금까지의 글", "나는 오늘", GRAY_BACKGROUND, MUTED), ("모델", "블록 여러 개", GREEN_BACKGROUND, GREEN), ("로짓", "낱말마다 점수", ORANGE_BACKGROUND, ORANGE), ("확률", "소프트맥스", BLUE_BACKGROUND, BLUE), ("하나 뽑기", "수학을", RED_BACKGROUND, RED)]
+    stages = [("지금까지의 글", "나는 오늘", GRAY_BACKGROUND, MUTED), ("모델", "블록 여러 개", GREEN_BACKGROUND, GREEN), ("로짓", "단어마다 점수", ORANGE_BACKGROUND, ORANGE), ("확률", "소프트맥스", BLUE_BACKGROUND, BLUE), ("하나 뽑기", "수학을", RED_BACKGROUND, RED)]
     for index, (title, caption, fill, stroke) in enumerate(stages):
         x = 20 + index * 152
         body += box(x, 40, 130, 60, title, caption, fill, stroke)

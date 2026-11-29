@@ -159,7 +159,7 @@ def test_exercise_solutions(run_chapter):
     assert keep_top_p(distribution, 0.9) == pytest.approx([0.526, 0.316, 0.158, 0], abs=5e-4)
     # 3. 확률 0.5, 0.5, 0.125, 0.125의 퍼플렉시티는 4.
     assert math.exp(-np.mean(np.log([0.5, 0.5, 0.125, 0.125]))) == pytest.approx(4)
-    # 4. 낱말이 5만 개인 모델의 퍼플렉시티 20: 손실은 log 20 = 3.0, 처음에는 log 50000 = 10.8.
+    # 4. 단어가 5만 개인 모델의 퍼플렉시티 20: 손실은 log 20 = 3.0, 처음에는 log 50000 = 10.8.
     assert math.log(20) == pytest.approx(3.0, abs=5e-3)
     assert math.log(50_000) == pytest.approx(10.8, abs=0.05)
     # 5. 더해 주는 0.01 없이 횟수만으로 만든 모델은 못 본 쌍('어제 커피를')에 확률 0을 준다.

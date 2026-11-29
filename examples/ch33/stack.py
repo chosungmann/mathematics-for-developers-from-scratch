@@ -9,7 +9,7 @@ for depth, weights in enumerate(layers, start=1):
     values = block(values, weights, heads=4, mask=mask)
     print(f"블록 {depth}: 모양", values.shape)
 
-scores = values @ embeddings.T  # 토큰마다 낱말 50개의 점수
+scores = values @ embeddings.T  # 토큰마다 단어 50개의 점수
 chances = softmax(scores)
 print("점수의 모양:", scores.shape)
-print("마지막 토큰 다음에 올 낱말의 확률 중 가장 큰 것:", round(chances[-1].max(), 3), "/ 합:", round(chances[-1].sum(), 6))
+print("마지막 토큰 다음에 올 단어의 확률 중 가장 큰 것:", round(chances[-1].max(), 3), "/ 합:", round(chances[-1].sum(), 6))
